@@ -241,12 +241,6 @@ terms:
       owner.
     urn:
 
-  - term: issued document
-    definition: >-
-      A Records Document issued to a person, such as a permit or a certificate, that a document
-      wallet can refer to at its source.
-    urn:
-
   - term: service application
     definition: >-
       A government service front end or back end that uses the DMS through its API, such as a

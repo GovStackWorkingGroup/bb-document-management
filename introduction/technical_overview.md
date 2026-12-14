@@ -19,7 +19,7 @@ The functionalities follow from this comparison:
 
 - **What every document store has in common** became the File Management core: storing files under stable identifiers with versions, metadata and search, permissions, sharing, integration and reporting. Software products of the first two types can meet it.
 - **What distinguishes file synchronisation and sharing platforms** became the Working Document Collaboration extension: collaborative editing and its history.
-- **What distinguishes records management systems** became the Records Management extension: records capture, records processes, classification and retention, archival preservation, the records audit trail, exchange between administrations and access to issued documents. The extension also takes in obligations from records law and standards, such as ISO 15489-1 and the archiving model discussed in the Working Group.
+- **What distinguishes records management systems** became the Records Management extension: records capture, records processes, classification and retention, archival preservation, the records audit trail, and exchange between administrations. The extension also takes in obligations from records law and standards, such as ISO 15489-1 and the archiving model discussed in the Working Group.
 - **Single-purpose public service applications** contributed requirements rather than a module. They showed that documents must be linked to the persons they concern separately from their uploader (MET-11, MET-19), and that data minimisation can call for automatic deletion (STO-16).
 
 Functionalities a reader might expect but that are placed elsewhere: orchestrating processes across systems (Workflow Building Block), creating and validating electronic signatures (e-Signature Building Block), generating documents from data (the service application), publishing documents on public websites (a Content Management System Building Block), holding credentials for citizens (Wallet Building Block), and operating the central government archive (the adopting government). See the scope for their owners.
@@ -32,7 +32,7 @@ The specification has three modules: the File Management core and two extensions
 |---|---|---|---|---|
 | [File Management](../modules/core/introduction.md) | Core | File Storage, Metadata and Search, Access Control, File Sharing, Integration and Events, Usage Reporting | | Every conformant software solution: it keeps the supporting documents and produced files of government services, finds them again and protects them |
 | [Working Document Collaboration](../modules/extensions/working-document-collaboration/introduction.md) (`DRAFT`) | Extension | Collaborative Editing, Collaboration History | | Software solutions where officials and partners draft documents together |
-| [Records Management](../modules/extensions/records-management/introduction.md) (`DRAFT`) | Extension | Records Capture, Records Processes, Classification and Retention, Archival Preservation, Records Audit Trail, Inter-agency Document Exchange, Issued Document Access | | Software solutions that manage documents as evidence, from guided editing to retention and archiving |
+| [Records Management](../modules/extensions/records-management/introduction.md) (`DRAFT`) | Extension | Records Capture, Records Processes, Classification and Retention, Archival Preservation, Records Audit Trail, Inter-agency Document Exchange | | Software solutions that manage documents as evidence, from guided editing to retention and archiving |
 
 **The core stands alone.** A software solution that meets only the File Management core keeps the documents of government services under stable identifiers with their versions and metadata, finds them again, controls who may reach them, shares them through links and tells other systems when they change. That is what every surveyed document store does, and it is enough for most service applications that handle supporting documents.
 
@@ -58,7 +58,7 @@ Every conformant software solution meets the File Management core. It may also c
 | Document Capture | File Storage, Metadata and Search | | Records Capture |
 | Collaborative Authoring | | Collaborative Editing, Collaboration History | |
 | Controlled Processing | | | Records Capture, Records Processes |
-| Document Exchange | File Sharing | Collaborative Editing | Inter-agency Document Exchange, Issued Document Access |
+| Document Exchange | File Sharing | Collaborative Editing | Inter-agency Document Exchange |
 | Retention and Disposition | | | Classification and Retention |
 | Long-term Preservation | | | Records Capture, Archival Preservation |
 | Document Findability | Metadata and Search | | |
@@ -66,6 +66,6 @@ Every conformant software solution meets the File Management core. It may also c
 | Accountability | Usage Reporting | Collaboration History | Records Audit Trail |
 | Service Integration | Integration and Events | | |
 
-Where a capability spans several modules, the extensions add to the core as follows. For **Document Capture**, Records Management adds declaration as a record, document types and fixed content after finalization. For **Document Exchange**, Working Document Collaboration adds guest editing and federated sharing, and Records Management adds exchange between administrations and access to issued documents for document wallets. For **Access Protection**, Records Management adds access rules per record class. For **Accountability**, Working Document Collaboration adds the history of Working Documents, and Records Management the tamper-evident audit trail of Records Documents.
+Where a capability spans several modules, the extensions add to the core as follows. For **Document Capture**, Records Management adds declaration as a record, document types and fixed content after finalization. For **Document Exchange**, Working Document Collaboration adds guest editing and federated sharing, and Records Management adds exchange between administrations. For **Access Protection**, Records Management adds access rules per record class. For **Accountability**, Working Document Collaboration adds the history of Working Documents, and Records Management the tamper-evident audit trail of Records Documents.
 
 Collaborative Authoring is provided only by Working Document Collaboration. Controlled Processing, Retention and Disposition, and Long-term Preservation are provided only by Records Management.

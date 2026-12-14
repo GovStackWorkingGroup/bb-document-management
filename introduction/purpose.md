@@ -17,7 +17,7 @@ The Document Management Building Block provides capabilities along the whole doc
 | Capture | **Document Capture**: documents come under the administration's custody with a stable identity, a version history and their context | File Management core; the Records Management extension adds records capture |
 | Drafting | **Collaborative Authoring**: officials and partners draft and revise documents together | Working Document Collaboration extension |
 | Processing | **Controlled Processing**: evidence is edited, reviewed, approved and signed only along a predefined process, and fixed when it ends | Records Management extension |
-| Exchange | **Document Exchange**: documents reach citizens, partners, other administrations and document wallets under control | File Management core (sharing); both extensions add to it |
+| Exchange | **Document Exchange**: documents reach citizens, partners and other administrations under control | File Management core (sharing); both extensions add to it |
 | Retention | **Retention and Disposition**: records are kept as long as the law requires, then destroyed or transferred after an authorised decision | Records Management extension |
 | Preservation | **Long-term Preservation**: records stay authentic and readable for decades and reach the archive with their context | Records Management extension |
 | Every stage | **Document Findability**, **Access Protection**, **Accountability** and **Service Integration** | File Management core; both extensions add to Accountability |
@@ -43,7 +43,7 @@ flowchart LR
 
 *Figure 1: capabilities along the document lifecycle. Collaborative Authoring is provided only by the Working Document Collaboration extension; Controlled Processing, Retention and Disposition, and Long-term Preservation only by the Records Management extension.*
 
-A common specification matters here for three reasons. The first is **replaceability**: dozens of service applications store their documents in one document management system, and without an agreed interface a government that changes supplier must rewrite all of them, so in practice it never changes supplier. The second is **interoperability**: administrations hand documents to each other, process engines start and steer work on documents, and document wallets refer to issued documents at their source; each of these integrations is built once when every conformant software solution behaves alike at its interfaces. The third is **assurance**: a procurement can require the File Management core and name the extensions it needs, and a buyer can compare software products against the same statement of what they must do.
+A common specification matters here for three reasons. The first is **replaceability**: dozens of service applications store their documents in one document management system, and without an agreed interface a government that changes supplier must rewrite all of them, so in practice it never changes supplier. The second is **interoperability**: administrations hand documents to each other, and process engines start and steer work on documents; each of these integrations is built once when every conformant software solution behaves alike at its interfaces. The third is **assurance**: a procurement can require the File Management core and name the extensions it needs, and a buyer can compare software products against the same statement of what they must do.
 
 ## Place in larger systems
 
@@ -76,7 +76,6 @@ flowchart LR
   IM["Information Mediator BB"]
   Other["Other administration's<br/>document management system"]
   Archive["Central government archive"]
-  Issuer["Credential issuer"]
   CMS["Content Management System BB"]
 
   Citizen --> Service
@@ -88,7 +87,6 @@ flowchart LR
   Signature -. "signed documents" .-> DMS
   DMS -- "exchange envelope" --> IM --> Other
   DMS -- "transfer packages" --> Archive
-  Issuer -- "reads issued records" --> DMS
   DMS -- "finalized documents" --> CMS
 ```
 

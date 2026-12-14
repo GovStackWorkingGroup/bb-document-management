@@ -45,7 +45,6 @@ This document extends `govstack:spec:cfr`. A conformant software solution meets 
 - **Archival Preservation**: organisational archive, integrity checks, format risk reports and transfer packages for an archive
 - **Records Audit Trail**: the complete, tamper-evident activity trail of Records Documents
 - **Inter-agency Document Exchange**: this Building Block's side of the exchange of records between administrations through the Information Mediator
-- **Issued Document Access**: this Building Block's side of access to issued documents for document wallets
 
 ## Not covered
 
@@ -59,7 +58,7 @@ This document extends `govstack:spec:cfr`. A conformant software solution meets 
 | Notifying citizens by email or SMS | `govstack:spec:bb:messaging` |
 | Structured registry data about persons, businesses or assets | `govstack:spec:bb:digital-registries` |
 | Records of consent to process personal data | `govstack:spec:bb:consent` |
-| Holding credentials for citizens; credential schemas; the requester gateway | `govstack:spec:bb:wallet` |
+| Holding credentials for citizens; credential schemas | `govstack:spec:bb:wallet` |
 | Transport of exchanged documents between administrations | `govstack:spec:bb:information-mediator` |
 | Operation of the central government archive | The adopting government's archive authority |
 | Retention periods, classification schemes and the legal effect of a record | The adopting government |

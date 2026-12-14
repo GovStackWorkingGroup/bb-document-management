@@ -7,9 +7,6 @@ title: Open questions
 ## Relating to Specification Framework
 
 - [ ] Mutability: v0.7 proposes a value for every requirement: `IMMUTABLE` for 14 guarantees of identity, integrity and evidence (such as STO-3, REC-5, ACT-5), `REPLACEABLE` for 15 requirements that name a format, protocol or algorithm (such as STO-10, RET-13, INT-5), and `EXTENSIBLE` for the other 113. Does the Working Group agree?
-- [ ] Specification maturity: the chapter *Specification Maturity* (branch `feat/maturity_conformance`) still names the folder `requirements/` and declares extensions in `metadata.yml`, which the development branch replaced with `modules/`. v0.7 follows the development branch and declares `maturity: 1`.
-- [ ] Issued Document Access: should it become an extension of its own that requires the Records Management extension, once its REQUIRED requirements are agreed? An extension without a REQUIRED requirement guarantees nothing.
-- [ ] Interaction type of synchronisation clients (WRK-5): `USER_INTERFACE`, as drafted, or a client protocol?
 
 ## Content
 

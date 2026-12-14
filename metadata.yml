@@ -24,7 +24,7 @@ versions:
     latest: false
     short_description: Test draft organised by capabilities, functionalities and three conformance modules (one core, two extensions).
 
-# Specification maturity (Specification Framework, Specification Maturity, under review):
+# Specification maturity (Specification Framework, chapters/specification_maturity.md, branch feat/maturity):
 # 1 = functional scope. No API contract yet.
 maturity: 1 # 0,1,2,3
 
@@ -42,7 +42,7 @@ capabilities:
     description: A document that serves as evidence is edited, reviewed, approved and signed only by the people assigned to each step of a predefined process, and is fixed when that process ends.
   - id: exchange
     title: Document Exchange
-    description: Documents reach citizens, partners, other administrations and document wallets under the control of the administration that holds them.
+    description: Documents reach citizens, partners and other administrations under the control of the administration that holds them.
   - id: retention
     title: Retention and Disposition
     description: Each record is kept as long as the law requires and no longer, then destroyed or transferred after an authorised decision.

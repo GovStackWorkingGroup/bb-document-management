@@ -1,6 +1,6 @@
 # Document Management Building Block — specification draft v0.7
 
-This branch holds a of the GovStack Document Management Building Block (working name `govstack:spec:bb:dms`, formerly File Management System). The specification is at specification maturity 1 (functional scope): it has no API contract yet.
+This branch holds the draft of the GovStack Document Management Building Block (working name `govstack:spec:bb:dms`, formerly File Management System). The specification is at specification maturity 1 (functional scope): it has no API contract yet.
 
 ## What is where
 
@@ -41,8 +41,7 @@ This branch holds a of the GovStack Document Management Building Block (working 
 │               ├── classification-and-retention.md
 │               ├── archival-preservation.md
 │               ├── records-audit-trail.md
-│               ├── document-exchange.md
-│               └── issued-documents.md
+│               └── document-exchange.md
 └── resources
     ├── reference-software.md
     └── open-questions.md
@@ -51,7 +50,7 @@ This branch holds a of the GovStack Document Management Building Block (working 
 ## Conventions
 
 - **Requirement numbers.** All requirements are `DRAFT` with an empty `id`. The working label (STO-1, MET-1, …) is kept as a YAML comment above each requirement.
-- **Classifiers.** Every requirement carries `level`, `observability`, `mutability` and `interaction`. The `mutability` values are a proposal for the Working Group's review.
+- **Classifiers.** Every requirement carries the classifiers that specification maturity 1 makes mandatory: `level`, `observability` and `mutability`, each written explicitly. An `AUDITABLE` requirement lists in its `documentation` the evidence a software provider produces. The `interaction` classifier is not used at maturity 1. The `mutability` values are a proposal for the Working Group's review.
 - **Functionality files.** The front matter holds `title`, `description`, `realises`, `conformance`, `extension` (in an extension only) and `requirements`. The body has an *Introduction* and, where useful, *Workflows*.
 - **No software product names in the introduction.** Reference software is listed in `resources/reference-software.md`.
 - **Not yet written.** The Service API contract (`resources/api.yml`), with the `api_operation_id` fields, belongs to specification maturity 2; test scenarios and the `test` fields to maturity 3.

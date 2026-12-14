@@ -27,7 +27,6 @@ toc:
         - functionalities/archival-preservation.md
         - functionalities/records-audit-trail.md
         - functionalities/document-exchange.md
-        - functionalities/issued-documents.md
   resources:
     - reference-software.md
     - open-questions.md

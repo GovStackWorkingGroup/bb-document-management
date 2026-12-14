@@ -22,10 +22,14 @@ Based on v0.5; the API trial of v0.6 is not carried over, and the specification 
 ### Added
 
 - `mutability` on all requirements: 14 `IMMUTABLE`, 15 `REPLACEABLE`, 113 `EXTENSIBLE`.
+- ACT-10, which is `AUDITABLE`, lists the evidence a software provider produces, as maturity 1 requires.
 - Terminology: a Static File can be opened for co-editing without making a copy, and then becomes a Working Document under the same identifier (answer to the open question).
 
 ### Removed
 
+- The `interaction` classifier of all requirements: it is optional at specification maturity 1 (Specification Framework, branch `feat/maturity`). Every requirement keeps the mandatory `level`, `observability` and `mutability`. The open question on the interaction type of WRK-5 is gone with it.
+- The functionality *Issued Document Access* (DOC-1 to DOC-8) of the Records Management extension, with its mentions in the purpose, scope, technical overview, terminology (*issued document*), the extension's introduction and the open questions. It is proposed again in a separate pull request.
+- The leftover files `introduction/technical-overview.md` and `introduction/references.yml`, replaced by `technical_overview.md` and `references.md`.
 - *Data structures* draft chapters of all functionality files.
 - Every reference to `govstack:ra:credentials` and to Domain Reference Architectures: the statement that none exists for document and records management, the Credentials Reference Architecture paragraph in the purpose and the relationship in the scope, the reference in *Covered* and *Not covered*, the label in the purpose diagram, and the mention of the Trust Framework Reference Architecture in DOC-5.
 - Issued Document Access: the note that all its requirements are RECOMMENDED for now.

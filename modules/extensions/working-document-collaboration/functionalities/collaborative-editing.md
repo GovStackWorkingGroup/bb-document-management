@@ -13,7 +13,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS creates a new, empty Working Document in common office formats."
     api_operation_id:
     test:
@@ -23,7 +22,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: USER_INTERFACE
     statement: "The DMS lets several users edit the same Working Document at the same time in a web browser, through a built-in or connected editor."
     documentation: |
       A connected editor MAY be attached through the Web Application Open Platform Interface (WOPI).
@@ -35,7 +33,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS saves the result of a co-editing session as a new Version."
     api_operation_id:
     test:
@@ -45,7 +42,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: USER_INTERFACE
     statement: "The DMS displays a preview of PDF, image and common office formats without downloading the File."
     api_operation_id:
     test:
@@ -55,7 +51,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: USER_INTERFACE
     statement: "The DMS synchronises Containers with desktop and mobile clients and applies the same permissions there as on the web."
     api_operation_id:
     test:
@@ -65,7 +60,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: USER_INTERFACE
     statement: "The DMS lets a person without an account in the organisation edit a shared Working Document through a link or guest access."
     api_operation_id:
     test:
@@ -75,7 +69,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS creates a Working Document from a stored template."
     api_operation_id:
     test:
@@ -85,7 +78,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS locks a File for exclusive editing by one user and releases the lock on request or after a configured time-out."
     api_operation_id:
     test:
@@ -95,7 +87,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS attaches comments to a Working Document and returns them with author and UTC timestamp."
     api_operation_id:
     test:
@@ -105,7 +96,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: USER_INTERFACE
     statement: "The DMS notifies the collaborators on a Working Document when it is changed or commented on."
     api_operation_id:
     test:
@@ -115,7 +105,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: REPLACEABLE
-    interaction: PROTOCOL
     statement: "The DMS shares a Container with a user at another organisation through Open Cloud Mesh, without a shared user account."
     documentation: |
       Contract with Open Cloud Mesh (OCM) protocol, IETF

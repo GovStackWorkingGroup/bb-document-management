@@ -12,7 +12,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS reports the storage used per Container and in total."
     documentation: |
       The figures count current Versions, earlier Versions and deleted Files that are still restorable.
@@ -24,7 +23,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS reports the number of items created, changed and deleted per day for a requested period."
     api_operation_id:
     test:
@@ -34,7 +32,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS summarises refused access attempts per period, by user and by item, for a caller holding an audit permission."
     api_operation_id:
     test:
@@ -44,7 +41,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: REPLACEABLE
-    interaction: FILE
     statement: "The DMS exports its reports in CSV and JSON."
     api_operation_id:
     test:

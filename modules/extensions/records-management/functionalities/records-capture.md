@@ -14,7 +14,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS declares a Static File or a Working Document a Records Document, either in process or finalized."
     api_operation_id:
     test:
@@ -24,7 +23,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS creates a Records Document of a document type from metadata fields alone, with Files as optional attachments."
     documentation: |
       A document is a structured set of information; files are optional.
@@ -36,7 +34,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS defines document types with typed metadata fields, mandatory fields and a default records process."
     api_operation_id:
     test:
@@ -46,7 +43,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS proposes a document type for an uploaded File and assigns it only after a person confirms the proposal."
     documentation: |
       Moved from *Metadata and Search* in the File Management core.
@@ -58,7 +54,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS returns the document type and the state, in process or finalized, of each Records Document."
     api_operation_id:
     test:
@@ -68,7 +63,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: IMMUTABLE
-    interaction: SERVICE_API
     statement: "The DMS rejects any change to the content of a finalized Version."
     api_operation_id:
     test:
@@ -78,7 +72,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: IMMUTABLE
-    interaction: SERVICE_API
     statement: "The DMS adds a new Version to a finalized Records Document only through a predefined amendment process, and keeps earlier Versions unchanged and retrievable."
     documentation: |
       Implements integrity in the sense of ISO 15489-1:2016: an authorised addition after creation is explicitly indicated and traceable.
@@ -90,7 +83,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: IMMUTABLE
-    interaction: SERVICE_API
     statement: "The DMS stores signed Files and their detached signatures unchanged and keeps them linked."
     documentation: |
       Creating and validating signatures is the e-Signature Building Block's job. A signature applied during a process should be added before finalization, so that the checksum of REC-9 covers it.
@@ -102,7 +94,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS changes the metadata of a finalized Records Document only for a caller with records-management permission who supplies a reason, and records that reason."
     api_operation_id:
     test:
@@ -112,7 +103,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: REPLACEABLE
-    interaction: SERVICE_API
     statement: "The DMS stores a SHA-256 checksum for each finalized Version and reports on request whether the content still matches it."
     api_operation_id:
     test:
@@ -122,7 +112,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: REPLACEABLE
-    interaction: FILE
     statement: "The DMS produces an archival rendition in PDF/A at finalization and keeps the original alongside it."
     documentation: |
       Possible contract classifier: ISO 19005, Document management — Electronic document file format for long-term preservation (PDF/A)
@@ -134,7 +123,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: REPLACEABLE
-    interaction: FILE
     statement: "The DMS lists the Files and the signer information inside an ASiC signature container without altering the container."
     documentation: |
       For retrieving information from signed containers. Possbile contract classifiers: ETSI EN 319 162-1, Associated Signature Containers (ASiC)

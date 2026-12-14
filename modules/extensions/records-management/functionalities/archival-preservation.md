@@ -14,7 +14,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: FILE
     statement: "The DMS exports Records Documents with their metadata, process history and activity trail as a transfer package for an archive."
     api_operation_id:
     test:
@@ -24,7 +23,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS moves finalized Records Documents that are no longer in active use to an organisational archive with restricted access."
     api_operation_id:
     test:
@@ -34,7 +32,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: REPLACEABLE
-    interaction: FILE
     statement: "The DMS produces transfer packages as E-ARK Submission Information Packages."
     api_operation_id:
     test:
@@ -44,7 +41,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: FILE
     statement: "The DMS leaves out the metadata fields marked as not for transfer when it produces a transfer package."
     api_operation_id:
     test:
@@ -54,7 +50,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: INTERNAL
     statement: "The DMS verifies the checksums of finalized Versions at a configured interval and reports every mismatch."
     api_operation_id:
     test:
@@ -64,7 +59,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS reports Records Documents stored in a format that an administrator has marked as at risk of obsolescence, with the target format configured for it."
     api_operation_id:
     test:

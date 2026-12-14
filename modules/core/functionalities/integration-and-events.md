@@ -12,7 +12,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: REPLACEABLE
-    interaction: EVENT
     statement: "The DMS delivers an event to each registered subscriber by webhook when a File is created, given a new Version, renamed, moved, deleted, restored or purged."
     documentation: |
       Extends govstack-cfr-architecture#req-14.
@@ -26,7 +25,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS registers event subscriptions, filtered by Container and event kind, through its API."
     documentation: |
       The filter by document type is in *Records Processes* (PRC-15).
@@ -38,7 +36,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: EVENT
     statement: "The DMS includes the event identifier, event kind, item identifier, Container identifier, actor identifier, timestamp and correlation identifier in each event, and leaves out the File name and content."
     api_operation_id:
     test:
@@ -48,7 +45,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: INTERNAL
     statement: "The DMS applies configured rules when a File enters a Container; a rule sets a metadata value, adds a tag or moves the File."
     api_operation_id:
     test:
@@ -58,7 +54,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: REPLACEABLE
-    interaction: SERVICE_API
     statement: "The DMS offers access to Containers and Files over WebDAV."
     documentation: |
       Constraint: WebDAV class 1 of IETF RFC 4918.
@@ -71,7 +66,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: EVENT
     statement: "The DMS signs each event delivery so that the subscriber can verify its origin and integrity."
     documentation: |
       Condition: applies when the software solution offers events (INT-1).

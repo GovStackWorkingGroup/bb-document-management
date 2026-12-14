@@ -13,7 +13,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS returns for each File its identifier, name, parent Container, media type, size in bytes, creator, creation time, last modification time and current Version number."
     api_operation_id:
     test:
@@ -23,7 +22,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS stores, changes and removes custom metadata as key-value pairs with string values on a File, and returns them with it."
     documentation: |
       Typed values come with a metadata schema (MET-6).
@@ -35,7 +33,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS returns the Files and Containers whose name or system metadata match a query."
     documentation: |
       Constraint: a query supports at least an exact match per field, a substring match on the name, ranges on times and size, and paged results.
@@ -47,7 +44,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS returns the Files that match a query on custom metadata values."
     api_operation_id:
     test:
@@ -57,7 +53,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS assigns tags from a managed vocabulary and filters items by tag."
     api_operation_id:
     test:
@@ -67,7 +62,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS validates custom metadata against a configured schema with typed and mandatory fields."
     documentation: |
       Extends govstack-cfr-data#req-5. Becomes REQUIRED through document types for software solutions that
@@ -80,7 +74,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS searches the text content of Files."
     documentation: |
       The software provider declares the languages and scripts the search supports.
@@ -93,7 +86,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: IMMUTABLE
-    interaction: SERVICE_API
     statement: "The DMS records the authenticated calling service and the correlation identifier of each upload as system metadata that callers cannot change."
     documentation: |
       Extends govstack-cfr-data#req-9.
@@ -105,7 +97,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS records one or more data subject identifiers, each with its scheme, on a File."
     documentation: |
       The scheme names the kind of identifier, such as a national identity number or a reference of the service application.
@@ -117,7 +108,6 @@ requirements:
     level: RECOMMENDED
     observability: AUDITABLE
     mutability: REPLACEABLE
-    interaction: SERVICE_API
     statement: "The DMS returns the metadata of an item mapped to the Dublin Core elements."
     documentation: |
       Conformance evidence a software provider produces: the table that maps the metadata fields of the DMS to the Dublin Core elements.
@@ -130,7 +120,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS returns metadata values extracted from the content of an uploaded File as proposals marked with their origin, and stores a proposal as metadata only when a caller accepts it."
     documentation: |
       The origin names the analysis that produced the proposal, such as an extraction rule or a model.
@@ -143,7 +132,6 @@ requirements:
     level: RECOMMENDED
     observability: AUDITABLE
     mutability: EXTENSIBLE
-    interaction: INTERNAL
     statement: "The DMS processes document content without sending it to a service outside the deployment unless an administrator enables that service."
     documentation: |
       Condition: applies when the software solution analyses document content.
@@ -156,7 +144,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS searches text that it extracts by optical character recognition from scanned images and PDF files."
     documentation: |
       The software provider declares the languages and scripts the recognition supports.
@@ -168,7 +155,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS lists all Files linked to a data subject for a caller holding the data subject permission."
     documentation: |
       Supports data subject access requests: one query returns every File that concerns a person, across Containers and cases.
@@ -182,7 +168,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: REPLACEABLE
-    interaction: SERVICE_API
     statement: "The DMS returns a SHA-256 digest of the content of each Version."
     documentation: |
       A service application can verify an upload and later show that the content is unchanged. REC-9 adds verification on request for finalized Versions.

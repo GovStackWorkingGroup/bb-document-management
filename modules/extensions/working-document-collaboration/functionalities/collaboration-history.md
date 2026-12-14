@@ -12,7 +12,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS records the creation, each new Version, and each rename, move, share and delete of a Working Document with actor and UTC timestamp."
     documentation: |
       A new Version is a saved change of content, such as a save, an upload of new content or the
@@ -25,7 +24,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: USER_INTERFACE
     statement: "The DMS shows the activity history of a Working Document to its collaborators."
     api_operation_id:
     test:
@@ -35,7 +33,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS returns the activity history of a Working Document through its API."
     api_operation_id:
     test:

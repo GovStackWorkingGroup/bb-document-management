@@ -13,7 +13,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS stores a File submitted through its API and returns a unique identifier."
     api_operation_id:
     test:
@@ -23,7 +22,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: IMMUTABLE
-    interaction: SERVICE_API
     statement: "The DMS returns the content of a File, byte for byte as submitted, when given its identifier."
     api_operation_id:
     test:
@@ -33,7 +31,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: IMMUTABLE
-    interaction: SERVICE_API
     statement: "The DMS keeps the identifier of a File or Container unchanged when it is renamed, moved, given a new Version or restored after deletion."
     api_operation_id:
     test:
@@ -43,7 +40,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS creates, renames, moves and deletes Containers through its API."
     api_operation_id:
     test:
@@ -53,7 +49,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS stores replaced content as a new Version under the same identifier."
     api_operation_id:
     test:
@@ -63,7 +58,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS lists the Versions of a File and returns the content of any retained Version."
     documentation: |
       Constraint: a Version is removed only on request of a caller with delete permission or under a configured Version policy.
@@ -75,7 +69,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS rejects an upload that exceeds a configured maximum file size and states the limit in its error response."
     api_operation_id:
     test:
@@ -85,7 +78,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS keeps a deleted File or Container restorable for a configured period before purging it."
     documentation: |
       Replaces the rule of govstack-cfr-data#req-7 on hard deletion for this Building Block: the purge after the recovery period is routine, for data minimisation, where the cross-functional requirement permits hard deletion only when a regulation or a data subject request demands it.
@@ -99,7 +91,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "On an erasure request for a data subject from a caller holding the data subject permission, the DMS either purges the Files linked only to that data subject, with their Versions, extracted text and redacted copies, or pseudonymises them and blocks access to them, and returns, with the reason, the Files it neither purged nor pseudonymised."
     documentation: |
       Right to erasure. The data subject permission is the one of MET-19; the link between a File and a data subject is the one of MET-11.
@@ -113,7 +104,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS assigns each Container to an organisational unit or group with one or more managers, and keeps the Container and its contents manageable when a user account is removed."
     api_operation_id:
     test:
@@ -123,7 +113,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: REPLACEABLE
-    interaction: FILE
     statement: "The DMS exports a Container as a package that holds every File in its stored format with its identifier, Versions, metadata and folder structure, described by a documented JSON manifest."
     documentation: |
       Purpose: documents stay usable if the software product is switched off or replaced (exit-first strategy).
@@ -137,7 +126,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS lists the Containers and Files directly inside a Container."
     api_operation_id:
     test:
@@ -147,7 +135,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS deletes a File on request of a caller with delete permission."
     api_operation_id:
     test:
@@ -157,7 +144,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS lists the deleted Files and Containers that are still restorable and restores one on request, with its identifier, Versions and metadata."
     api_operation_id:
     test:
@@ -167,7 +153,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS restores a previous Version by storing its content as a new current Version."
     api_operation_id:
     test:
@@ -177,7 +162,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS rejects an upload whose media type, as detected from its content, is not on a configured allow-list."
     api_operation_id:
     test:
@@ -187,7 +171,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS accepts resumable uploads, so that an interrupted upload continues from the last byte received."
     documentation: |
       Constraint: the resumable upload protocol is defined with the Service API (`resources/api.yml`, from specification maturity 2). Until then, two conformant software solutions need not accept the same client.
@@ -199,7 +182,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS rejects an upload that would exceed the storage quota configured for its Container and states the quota in its error response."
     documentation: |
       Constraint: a quota never causes a purge before the recovery period of STO-8 ends.
@@ -211,7 +193,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: INTERNAL
     statement: "The DMS deletes Files automatically when the expiry period configured for their Container has passed since their creation, unless they are marked as protected."
     documentation: |
       The deletion follows STO-8. The protection mark is the one of STO-18.
@@ -223,7 +204,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS rejects the deletion and the automatic deletion of a File or Container that a manager of its Container has marked as protected, until the mark is removed."
     api_operation_id:
     test:
@@ -233,7 +213,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS passes each uploaded File to a configured malware scanner, withholds its content until the scan ends, and rejects or quarantines a File reported as infected."
     api_operation_id:
     test:
@@ -243,7 +222,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS rejects a replacement of content that names an expected current Version other than the actual one."
     documentation: |
       Prevents a lost update when two callers replace the content of one File at the same time (STO-5).

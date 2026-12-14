@@ -12,7 +12,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS creates a link that gives read access to one File or Container until an expiry date, when one is set."
     documentation: |
       Safeguards: a password on the link (ACC-9) and revocation (ACC-11).
@@ -24,7 +23,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: USER_INTERFACE
     statement: "The DMS requires the password set on a share link before it grants access through that link."
     api_operation_id:
     test:
@@ -34,7 +32,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS creates an upload-only link with an expiry date through which a recipient adds Files to a Container without seeing its contents."
     documentation: |
       Safeguard: revocation (ACC-11).
@@ -46,7 +43,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: IMMUTABLE
-    interaction: SERVICE_API
     statement: "The DMS revokes a Share so that every later request through it is refused."
     documentation: |
       Condition: applies when the software solution offers any Share.
@@ -58,7 +54,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS produces a copy of a PDF File in which the areas a user selects are removed from the image, the text layer and the embedded metadata, links the copy to the original, and keeps the original unchanged."
     documentation: |
       Data minimisation by redaction.

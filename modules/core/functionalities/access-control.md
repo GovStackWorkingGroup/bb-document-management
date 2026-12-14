@@ -12,7 +12,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS grants and revokes read, write, delete and share permissions on a File or Container for individual users, groups and service identities."
     documentation: |
       A software solution MAY let a grant carry an expiry date. A grant to a named user or group replaces the named share in a viewer or editor role (formerly ACC-12).
@@ -24,7 +23,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS applies the permissions of a Container to the items inside it."
     api_operation_id:
     test:
@@ -34,7 +32,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS lists which user, group or service identity holds which permission on an item, to a caller with share permission."
     api_operation_id:
     test:
@@ -44,7 +41,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: IMMUTABLE
-    interaction: SERVICE_API
     statement: "The DMS applies the same permissions to an item on every access channel the software solution offers."
     documentation: |
       Access channels include the API, search results, events, exports, share pages, the web interface, WebDAV and synchronisation clients.
@@ -56,7 +52,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS restricts the permissions on an item below those it inherits from its Container."
     api_operation_id:
     test:
@@ -66,7 +61,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: IMMUTABLE
-    interaction: SERVICE_API
     statement: "The DMS gives the same not-found response for an item the caller may not read as for an item that does not exist."
     api_operation_id:
     test:
@@ -76,7 +70,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS grants permissions by organisational unit and by role."
     api_operation_id:
     test:
@@ -86,7 +79,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS applies the permissions of the new Container to a moved item and keeps the permissions granted on the item itself."
     api_operation_id:
     test:
@@ -96,7 +88,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS stores a sensitivity classification on each File and Container and returns it with their metadata."
     documentation: |
       Constraint: the levels follow govstack-cfr-data#req-13, which asks for at least public, internal and confidential.

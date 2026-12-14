@@ -14,7 +14,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS stores records process definitions as steps, each with an action (edit, review, approve or sign) and an assignee (a user, a group or a role)."
     api_operation_id:
     test:
@@ -24,7 +23,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS runs the steps of a records process in series, in parallel or in a combination of both, as the process definition sets."
     api_operation_id:
     test:
@@ -34,7 +32,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS starts a records process when a Records Document is declared in process, using the process the caller chooses or the default of its document type or record class."
     api_operation_id:
     test:
@@ -44,7 +41,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: IMMUTABLE
-    interaction: SERVICE_API
     statement: "The DMS lets only the editors assigned to the current step change the content of a Records Document in process."
     api_operation_id:
     test:
@@ -54,7 +50,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS makes the next step current only when the current step is completed, and records the step, actor, outcome, comment and UTC timestamp."
     api_operation_id:
     test:
@@ -64,7 +59,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS returns a Records Document to the earlier step named in its process definition when an approver rejects it."
     api_operation_id:
     test:
@@ -74,7 +68,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: USER_INTERFACE
     statement: "The DMS notifies the assignee of a step when that step becomes current."
     api_operation_id:
     test:
@@ -84,7 +77,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS returns the process state of a Records Document in process: its process, its current steps and assignees, and its completed steps."
     api_operation_id:
     test:
@@ -94,7 +86,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS finalizes a Records Document when the last step of its records process is completed."
     api_operation_id:
     test:
@@ -104,7 +95,6 @@ requirements:
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS performs every step of a records process through its API, so that the Workflow BB, a service application or an automated agent can drive it."
     api_operation_id:
     test:
@@ -114,7 +104,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS saves each edit made in a step as a new Version that names the step and the editor."
     api_operation_id:
     test:
@@ -124,7 +113,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS labels each Version as a major or a minor Version."
     documentation: |
       Moved from *File Storage* in the File Management core.
@@ -136,7 +124,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: USER_INTERFACE
     statement: "The DMS lets the members of a group assigned to an edit step edit the Records Document at the same time."
     api_operation_id:
     test:
@@ -146,7 +133,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS completes a step assigned to a group either when one member completes it or when all members have completed it, as the process definition sets."
     api_operation_id:
     test:
@@ -156,7 +142,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS rejects the deletion of a Records Document in process unless the caller holds records-management permission and supplies a reason, which the DMS records."
     api_operation_id:
     test:
@@ -166,7 +151,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: REPLACEABLE
-    interaction: EVENT
     statement: "The DMS notifies registered subscribers by webhook when a Records Document is declared, moves to another step, is finalized, is amended or is disposed of."
     documentation: |
       Extends INT-1.
@@ -179,7 +163,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS exposes the configuration of document types, permissions and process definitions through its API."
     api_operation_id:
     test:
@@ -189,7 +172,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS lets one member of a group claim a step assigned to the group, and removes the step from the task lists of the other members."
     api_operation_id:
     test:
@@ -199,7 +181,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
-    interaction: SERVICE_API
     statement: "The DMS starts a review of a finalized Records Document at the recurring interval set in its document type."
     api_operation_id:
     test:

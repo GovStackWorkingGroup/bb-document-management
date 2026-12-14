@@ -21,7 +21,6 @@ The extension covers records management only. A software solution that claims it
 - **Retention and disposition.** When the case is closed, the case file's retention period starts. When it ends, a records manager reviews the file and approves its destruction or its transfer to the archive.
 - **Handover to the archive.** Records no longer in active use move to the organisational archive, and later go to the central archive as a transfer package with their metadata, process history and activity trail.
 - **Exchange between administrations.** A ministry sends a signed decision to another agency through the Information Mediator, and the agency registers it as received.
-- **A document wallet.** A citizen's wallet refers to an issued certificate; a bank fetches it from its source with the citizen's consent and checks that it is still valid.
 
 ## Functionalities
 
@@ -33,8 +32,7 @@ The extension covers records management only. A software solution that claims it
 | [Archival Preservation](functionalities/archival-preservation.md) | Long-term Preservation | Records stay authentic and readable for decades, move to an organisational archive when their active use ends, and are handed over to the central archive in a standard package with their context. | 1 | 5 |
 | [Records Audit Trail](functionalities/records-audit-trail.md) | Accountability | Every action on a record, including views, approvals and signatures, can be traced to a person, or to an automated agent acting for one, and a time, in a trail that cannot be altered unnoticed. | 1 | 8 |
 | [Inter-agency Document Exchange](functionalities/document-exchange.md) | Document Exchange | Administrations send records to each other in an agreed envelope through the Information Mediator, and register what they receive, instead of exchanging them by email. | 0 | 2 |
-| [Issued Document Access](functionalities/issued-documents.md) | Document Exchange | A record issued to a person, such as a permit or a certificate, becomes the authoritative source behind that person's document wallet: requesters fetch it from its source with the person's consent, and can check that it is still valid. | 0 | 8 |
-| **Total** | | | **26** | **41** |
+| **Total** | | | **26** | **33** |
 
 ```mermaid
 flowchart LR
@@ -43,7 +41,6 @@ flowchart LR
   Engine[["Process engine or<br/>automated agent"]]
   OtherDMS[["Other administration's DMS"]]
   Archive[["Central government archive"]]
-  Gateway[["Issuing service and<br/>requester gateway"]]
 
   subgraph Core["File Management core"]
     Storage["File Storage"]
@@ -56,7 +53,6 @@ flowchart LR
     Pres["Archival Preservation"]
     Audit["Records Audit Trail"]
     Xch["Inter-agency Document Exchange"]
-    Doc["Issued Document Access"]
   end
 
   RCap --> Storage
@@ -70,7 +66,6 @@ flowchart LR
   Engine -- "drives steps" --> Proc
   Xch -- "exchange envelope (Information Mediator)" --> OtherDMS
   Pres -- "transfer packages" --> Archive
-  Gateway -- "reads issued records" --> Doc
 ```
 
 *Figure: functionality map of the Records Management extension, with the core functionalities it builds on.*
@@ -85,7 +80,6 @@ Testing this extension assumes the software solution meets the File Management c
 | Records manager | Person or system | Declares records, configures document types, classification schemes and retention schedules, places legal holds, approves disposition | Records Capture, Classification and Retention, Archival Preservation |
 | Process engine or automated agent | System | Drives process steps through the Service API on a person's behalf | Records Processes, Records Audit Trail |
 | Other administration's document management system | System | Sends and receives records in the exchange envelope through the Information Mediator | Inter-agency Document Exchange |
-| Issuing service and requester gateway | System | Reads issued records and their checksums, creates grants, fetches issued documents | Issued Document Access |
 
 ## Interfaces
 
@@ -93,10 +87,10 @@ The interfaces of the File Management core are described in the core's introduct
 
 | Interface | Counterpart | Direction | Functionalities | Type | Contract defined in |
 |---|---|---|---|---|---|
-| Document Management API | Service application, records manager, process engine, automated agent, issuing service | Inbound | All Records Management functionalities | Service API | This specification, `resources/api.yml` (from specification maturity 2) |
+| Document Management API | Service application, records manager, process engine, automated agent | Inbound | All Records Management functionalities | Service API | This specification, `resources/api.yml` (from specification maturity 2) |
 | Web interface | Step assignee | Both | Records Processes (PRC-7, PRC-12) | User interface | This specification |
-| Records events | Event subscriber | Outbound | Records Processes (PRC-15), Issued Document Access (DOC-7) | Event | This specification |
-| Exports | Administrator, security monitoring | Outbound | Records Audit Trail (ACT-4), Issued Document Access (DOC-8) | File | This specification |
+| Records events | Event subscriber | Outbound | Records Processes (PRC-15) | Event | This specification |
+| Exports | Administrator, security monitoring | Outbound | Records Audit Trail (ACT-4) | File | This specification |
 | Records renditions and signature containers | Archive, e-Signature BB | Both | Records Capture (REC-10, REC-11) | File | ISO 19005 (PDF/A); ETSI EN 319 162-1 (ASiC) |
 | Archival transfer packages | Central government archive | Outbound | Archival Preservation (RET-8, RET-13, RET-14) | File | E-ARK SIP specification |
 | Document exchange envelope | Other administration's document management system, through the Information Mediator | Outbound send, inbound receipt | Inter-agency Document Exchange | Consumed API | `govstack:spec:bb:information-mediator`; envelope specification to be agreed |

@@ -13,7 +13,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: REPLACEABLE
-    interaction: CONSUMED_API
     contract: "govstack:spec:bb:information-mediator"
     statement: "The DMS sends a Records Document with its metadata to another organisation's DMS in an agreed exchange envelope through the Information Mediator BB."
     documentation: |
@@ -26,7 +25,6 @@ requirements:
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: REPLACEABLE
-    interaction: SERVICE_API
     statement: "The DMS receives Records Documents in the agreed exchange envelope and registers each with its sender and receiver."
     api_operation_id:
     test:

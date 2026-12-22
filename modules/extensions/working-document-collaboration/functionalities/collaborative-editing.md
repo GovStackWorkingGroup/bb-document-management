@@ -104,10 +104,10 @@ requirements:
     status: DRAFT
     level: RECOMMENDED
     observability: OBSERVABLE
-    mutability: REPLACEABLE
-    statement: "The DMS shares a Container with a user at another organisation through Open Cloud Mesh, without a shared user account."
+    mutability: EXTENSIBLE
+    statement: "The DMS shares a Container with a user at another organisation, who signs in with the account of their own organisation, without an account created in this DMS"
     documentation: |
-      Contract with Open Cloud Mesh (OCM) protocol, IETF
+      The protocol is not fixed. Examples: Open Cloud Mesh (OCM)
     api_operation_id:
     test:
 ---

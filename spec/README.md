@@ -12,6 +12,10 @@ The public review runs from 5 January to **20 January 2027**.
 Open an issue at <https://github.com/GovStackWorkingGroup/bb-document-management/issues>. Name the requirement or section you comment on, for example "[req-9](modules/core/functionalities/file-storage.md#req-9)", and say what you would change and why.
 {% endhint %}
 
+{% hint style="warning" %}
+This is a simplified view. The properly rendered version, according to the new structure of GovStack specifications, is on the new specification website: <https://beta.specs.govstack.global/>.
+{% endhint %}
+
 The Document Management Building Block keeps the documents and files of government services and administrations under control through their whole life. It is divided into three modules. The File Management core, which every conformant software solution meets, stores documents under stable identifiers with their versions and metadata, finds them again and controls who may reach them. The Working Document Collaboration extension adds simultaneous editing. The Records Management extension adds records processes, classification, retention, disposition and archival transfer.
 
 * **Identifier:** `govstack:spec:bb:dms`

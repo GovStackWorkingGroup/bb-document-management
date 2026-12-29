@@ -46,8 +46,12 @@ OUT_DIR_NAME = "spec"
 ASSETS_REL = ".gitbook/assets"
 VERSION_PAGES = {"RELEASE_NOTES.md": "versions/release-notes.md", "CHANGELOG.md": "versions/changelog.md"}
 
+NEW_SITE = "https://beta.specs.govstack.global/"
+LEVEL_COLOURS = {"REQUIRED": "orange", "RECOMMENDED": "blue"}
+
 FRONT_MATTER = re.compile(r"\A---\s*\n(.*?)\n---\s*(?:\n|\Z)", re.S)
 HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
+HEADING_ANCHOR = re.compile(r'\s*<a href="#[^"]*" id="([^"]+)"></a>$')
 LINK = re.compile(r"(!?)\[((?:\\.|[^\]\\])*)\]\(([^)\s]+)\)")
 IMAGE_ONLY = re.compile(r"^\s*!\[((?:\\.|[^\]\\])*)\]\(([^)\s]+)\)\s*$")
 # Parts of a line in which "req-12" is not turned into a link: code spans, links, autolinks.
@@ -96,7 +100,9 @@ def github_slug(text: str) -> str:
 
 def gitbook_slug(text: str) -> str:
     """Anchor GitBook generates for a heading: dots stay, other punctuation goes, and a
-    heading that starts with a digit gets the prefix "id-"."""
+    heading that starts with a digit gets the prefix "id-". A heading can set its own anchor."""
+    if own := HEADING_ANCHOR.search(text):
+        return own.group(1)
     s = re.sub(r"[^\w\-. ]", "", strip_md(text).lower())
     s = re.sub(r"\s+", "-", s.strip())
     return f"id-{s}" if s[:1].isdigit() else s
@@ -275,9 +281,17 @@ class Book:
         return self.markdown(out, page.src, page.out)
 
     def requirement(self, r: dict, page: Page) -> str:
-        facts = [f"{field.capitalize()}: **{r[field]}**"
-                 for field in ("level", "observability", "mutability", "interaction", "status") if r.get(field)]
-        parts = [f"### req-{r['id']}", self.inline(one_line(r["statement"]), page.src, page.out), " · ".join(facts)]
+        """The statement and its level stand out; the number and the other classifiers are plain text.
+
+        The statement is a heading, so that readers can link to it as #req-1. It is a heading of
+        the lowest level, which GitBook leaves out of the page outline.
+        """
+        anchor = f"req-{r['id']}"
+        level = '<mark style="background-color:{};">**{}**</mark>'.format(LEVEL_COLOURS[r["level"]], r["level"])
+        facts = [f"{field.capitalize()}: {r[field]}"
+                 for field in ("observability", "mutability", "interaction", "status") if r.get(field)]
+        parts = [f"##### {one_line(r['statement'])} " + f'<a href="#{anchor}" id="{anchor}"></a>',
+                 " · ".join([level, anchor, *facts])]
         if r.get("contract"):
             parts.append(f"Contract: {one_line(r['contract'])}")
         if r.get("documentation"):
@@ -336,12 +350,15 @@ class Book:
         hint = [f"**Version {version.get('version')}.** {one_line(version.get('short_description'))}"]
         if comment := self.how_to_comment():
             hint.append(self.markdown(comment, "RELEASE_NOTES.md", "README.md"))
+        remark = (f"This is a simplified view. The properly rendered version, according to the new structure of "
+                  f"GovStack specifications, is on the new specification website: <{NEW_SITE}>.")
         facts = [("Identifier", f"`{meta['urn']}`"), ("Owner", f"`{meta['owner_group']}`"),
                  ("Version", version.get("version")), ("Release date", version.get("release_date") or "Not yet released"),
                  ("Specification maturity", meta.get("maturity")),
                  ("Repository", f"[{meta['repository'].split('//')[-1]}]({meta['repository']})")]
         parts = [front_matter(description=f"Version {version.get('version')}"), f"# {self.title}",
                  '{% hint style="info" %}\n' + "\n\n".join(hint) + "\n{% endhint %}",
+                 '{% hint style="warning" %}\n' + remark + "\n{% endhint %}",
                  one_line(meta.get("abstract")), "\n".join(f"* **{k}:** {v}" for k, v in facts), "## Contents"]
         for title, pages in self.groups:
             parts.append(f"**{title}**\n\n" + "\n".join(f"* [{self.label(p)}]({p.out})" for p in pages))

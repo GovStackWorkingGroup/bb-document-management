@@ -39,85 +39,61 @@ stateDiagram-v2
 
 This functionality has 12 requirements: 7 REQUIRED and 5 RECOMMENDED.
 
-### req-76
+##### The DMS declares a Static File or a Working Document a Records Document, either in process or finalized. <a href="#req-76" id="req-76"></a>
 
-The DMS declares a Static File or a Working Document a Records Document, either in process or finalized.
+<mark style="background-color:orange;">**REQUIRED**</mark> · req-76 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-Level: **REQUIRED** · Observability: **OBSERVABLE** · Mutability: **EXTENSIBLE** · Status: **ACCEPTED**
+##### The DMS creates a Records Document of a document type from metadata fields alone, with Files as optional attachments. <a href="#req-77" id="req-77"></a>
 
-### req-77
-
-The DMS creates a Records Document of a document type from metadata fields alone, with Files as optional attachments.
-
-Level: **REQUIRED** · Observability: **OBSERVABLE** · Mutability: **EXTENSIBLE** · Status: **ACCEPTED**
+<mark style="background-color:orange;">**REQUIRED**</mark> · req-77 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
 A document is a structured set of information; files are optional.
 
-### req-78
+##### The DMS defines document types with typed metadata fields, mandatory fields and a default records process. <a href="#req-78" id="req-78"></a>
 
-The DMS defines document types with typed metadata fields, mandatory fields and a default records process.
+<mark style="background-color:orange;">**REQUIRED**</mark> · req-78 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-Level: **REQUIRED** · Observability: **OBSERVABLE** · Mutability: **EXTENSIBLE** · Status: **ACCEPTED**
+##### The DMS proposes a document type for an uploaded File and assigns it only after a person confirms the proposal. <a href="#req-79" id="req-79"></a>
 
-### req-79
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-79 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-The DMS proposes a document type for an uploaded File and assigns it only after a person confirms the proposal.
+##### The DMS returns the document type and the state, in process or finalized, of each Records Document. <a href="#req-80" id="req-80"></a>
 
-Level: **RECOMMENDED** · Observability: **OBSERVABLE** · Mutability: **EXTENSIBLE** · Status: **ACCEPTED**
+<mark style="background-color:orange;">**REQUIRED**</mark> · req-80 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-### req-80
+##### The DMS rejects any change to the content of a finalized Version. <a href="#req-81" id="req-81"></a>
 
-The DMS returns the document type and the state, in process or finalized, of each Records Document.
+<mark style="background-color:orange;">**REQUIRED**</mark> · req-81 · Observability: OBSERVABLE · Mutability: IMMUTABLE · Status: ACCEPTED
 
-Level: **REQUIRED** · Observability: **OBSERVABLE** · Mutability: **EXTENSIBLE** · Status: **ACCEPTED**
+##### The DMS adds a new Version to a finalized Records Document only through a predefined amendment process, and keeps earlier Versions unchanged and retrievable. <a href="#req-82" id="req-82"></a>
 
-### req-81
-
-The DMS rejects any change to the content of a finalized Version.
-
-Level: **REQUIRED** · Observability: **OBSERVABLE** · Mutability: **IMMUTABLE** · Status: **ACCEPTED**
-
-### req-82
-
-The DMS adds a new Version to a finalized Records Document only through a predefined amendment process, and keeps earlier Versions unchanged and retrievable.
-
-Level: **REQUIRED** · Observability: **OBSERVABLE** · Mutability: **IMMUTABLE** · Status: **ACCEPTED**
+<mark style="background-color:orange;">**REQUIRED**</mark> · req-82 · Observability: OBSERVABLE · Mutability: IMMUTABLE · Status: ACCEPTED
 
 Implements integrity in the sense of ISO 15489-1:2016: an authorised addition after creation is explicitly indicated and traceable.
 
-### req-83
+##### The DMS stores signed Files and their detached signatures unchanged and keeps them linked. <a href="#req-83" id="req-83"></a>
 
-The DMS stores signed Files and their detached signatures unchanged and keeps them linked.
-
-Level: **REQUIRED** · Observability: **OBSERVABLE** · Mutability: **IMMUTABLE** · Status: **ACCEPTED**
+<mark style="background-color:orange;">**REQUIRED**</mark> · req-83 · Observability: OBSERVABLE · Mutability: IMMUTABLE · Status: ACCEPTED
 
 Creating and validating signatures is the e-Signature Building Block's job. A signature applied during a process should be added before finalization, so that the checksum of [req-85](#req-85) covers it.
 
-### req-84
+##### The DMS changes the metadata of a finalized Records Document only for a caller with records-management permission who supplies a reason, and records that reason. <a href="#req-84" id="req-84"></a>
 
-The DMS changes the metadata of a finalized Records Document only for a caller with records-management permission who supplies a reason, and records that reason.
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-84 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-Level: **RECOMMENDED** · Observability: **OBSERVABLE** · Mutability: **EXTENSIBLE** · Status: **ACCEPTED**
+##### The DMS stores a SHA-256 checksum for each finalized Version and reports on request whether the content still matches it. <a href="#req-85" id="req-85"></a>
 
-### req-85
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-85 · Observability: OBSERVABLE · Mutability: REPLACEABLE · Status: ACCEPTED
 
-The DMS stores a SHA-256 checksum for each finalized Version and reports on request whether the content still matches it.
+##### The DMS produces an archival rendition in PDF/A at finalization and keeps the original alongside it. <a href="#req-86" id="req-86"></a>
 
-Level: **RECOMMENDED** · Observability: **OBSERVABLE** · Mutability: **REPLACEABLE** · Status: **ACCEPTED**
-
-### req-86
-
-The DMS produces an archival rendition in PDF/A at finalization and keeps the original alongside it.
-
-Level: **RECOMMENDED** · Observability: **OBSERVABLE** · Mutability: **REPLACEABLE** · Status: **ACCEPTED**
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-86 · Observability: OBSERVABLE · Mutability: REPLACEABLE · Status: ACCEPTED
 
 Contract: ISO 19005 (PDF/A)
 
-### req-87
+##### The DMS lists the Files and the signer information inside an ASiC signature container without altering the container. <a href="#req-87" id="req-87"></a>
 
-The DMS lists the Files and the signer information inside an ASiC signature container without altering the container.
-
-Level: **RECOMMENDED** · Observability: **OBSERVABLE** · Mutability: **REPLACEABLE** · Status: **ACCEPTED**
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-87 · Observability: OBSERVABLE · Mutability: REPLACEABLE · Status: ACCEPTED
 
 Contract: ETSI EN 319 162-1 (ASiC)
 

@@ -19,11 +19,9 @@ The DMS is one component of a larger service system. Two kinds of process logic 
 
 This functionality has 6 requirements: 0 REQUIRED and 6 RECOMMENDED.
 
-### req-52
+##### The DMS delivers an event to each registered subscriber by webhook when a File is created, given a new Version, renamed, moved, deleted, restored or purged. <a href="#req-52" id="req-52"></a>
 
-The DMS delivers an event to each registered subscriber by webhook when a File is created, given a new Version, renamed, moved, deleted, restored or purged.
-
-Level: **RECOMMENDED** · Observability: **OBSERVABLE** · Mutability: **REPLACEABLE** · Status: **ACCEPTED**
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-52 · Observability: OBSERVABLE · Mutability: REPLACEABLE · Status: ACCEPTED
 
 Extends govstack-cfr-architecture#req-14.
 
@@ -31,40 +29,30 @@ Constraint: a failed delivery is retried.
 
 Safeguards: [req-54](#req-54) keeps File names and content out of events, and [req-57](#req-57) signs each delivery.
 
-### req-53
+##### The DMS registers event subscriptions, filtered by Container and event kind, through its API. <a href="#req-53" id="req-53"></a>
 
-The DMS registers event subscriptions, filtered by Container and event kind, through its API.
-
-Level: **RECOMMENDED** · Observability: **OBSERVABLE** · Mutability: **EXTENSIBLE** · Status: **ACCEPTED**
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-53 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
 The filter by document type is in *Records Processes* ([req-103](../../extensions/records-management/functionalities/records-processes.md#req-103)).
 
-### req-54
+##### The DMS includes the event identifier, event kind, item identifier, Container identifier, actor identifier, timestamp and correlation identifier in each event, and leaves out the File name and content. <a href="#req-54" id="req-54"></a>
 
-The DMS includes the event identifier, event kind, item identifier, Container identifier, actor identifier, timestamp and correlation identifier in each event, and leaves out the File name and content.
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-54 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-Level: **RECOMMENDED** · Observability: **OBSERVABLE** · Mutability: **EXTENSIBLE** · Status: **ACCEPTED**
+##### The DMS applies configured rules when a File enters a Container; a rule sets a metadata value, adds a tag or moves the File. <a href="#req-55" id="req-55"></a>
 
-### req-55
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-55 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-The DMS applies configured rules when a File enters a Container; a rule sets a metadata value, adds a tag or moves the File.
+##### The DMS offers access to Containers and Files over WebDAV. <a href="#req-56" id="req-56"></a>
 
-Level: **RECOMMENDED** · Observability: **OBSERVABLE** · Mutability: **EXTENSIBLE** · Status: **ACCEPTED**
-
-### req-56
-
-The DMS offers access to Containers and Files over WebDAV.
-
-Level: **RECOMMENDED** · Observability: **OBSERVABLE** · Mutability: **REPLACEABLE** · Status: **ACCEPTED**
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-56 · Observability: OBSERVABLE · Mutability: REPLACEABLE · Status: ACCEPTED
 
 Contract: IETF RFC 4918
 
 Constraint: WebDAV class 1 of IETF RFC 4918.
 
-### req-57
+##### The DMS signs each event delivery so that the subscriber can verify its origin and integrity. <a href="#req-57" id="req-57"></a>
 
-The DMS signs each event delivery so that the subscriber can verify its origin and integrity.
-
-Level: **RECOMMENDED** · Observability: **OBSERVABLE** · Mutability: **EXTENSIBLE** · Status: **ACCEPTED**
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-57 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
 Condition: applies when the software solution offers events ([req-52](#req-52)).

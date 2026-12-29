@@ -17,28 +17,20 @@ Technical monitoring of the running service, such as response times and availabi
 
 This functionality has 4 requirements: 0 REQUIRED and 4 RECOMMENDED.
 
-### req-58
+##### The DMS reports the storage used per Container and in total. <a href="#req-58" id="req-58"></a>
 
-The DMS reports the storage used per Container and in total.
-
-Level: **RECOMMENDED** · Observability: **OBSERVABLE** · Mutability: **EXTENSIBLE** · Status: **ACCEPTED**
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-58 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
 The figures count current Versions, earlier Versions and deleted Files that are still restorable.
 
-### req-59
+##### The DMS reports the number of items created, changed and deleted per day for a requested period. <a href="#req-59" id="req-59"></a>
 
-The DMS reports the number of items created, changed and deleted per day for a requested period.
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-59 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-Level: **RECOMMENDED** · Observability: **OBSERVABLE** · Mutability: **EXTENSIBLE** · Status: **ACCEPTED**
+##### The DMS summarises refused access attempts per period, by user and by item, for a caller holding an audit permission. <a href="#req-60" id="req-60"></a>
 
-### req-60
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-60 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-The DMS summarises refused access attempts per period, by user and by item, for a caller holding an audit permission.
+##### The DMS exports its reports in CSV and JSON. <a href="#req-61" id="req-61"></a>
 
-Level: **RECOMMENDED** · Observability: **OBSERVABLE** · Mutability: **EXTENSIBLE** · Status: **ACCEPTED**
-
-### req-61
-
-The DMS exports its reports in CSV and JSON.
-
-Level: **RECOMMENDED** · Observability: **OBSERVABLE** · Mutability: **REPLACEABLE** · Status: **ACCEPTED**
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-61 · Observability: OBSERVABLE · Mutability: REPLACEABLE · Status: ACCEPTED

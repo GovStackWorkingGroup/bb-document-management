@@ -35,7 +35,7 @@ Open an issue at <https://github.com/GovStackWorkingGroup/bb-document-management
 
 Comments on these questions help the Working Group most:
 
-1. Does the core hold what every document management system needs, and nothing that a suitable product legitimately lacks?
+1. Does the core hold what every file and document management system needs, and nothing that a suitable product legitimately lacks?
 2. Is each requirement clear enough that two assessors would reach the same result?
 3. Are the REQUIRED requirements achievable for the products you build, run or buy?
 4. Do the two extensions match the way you would procure document management software?

@@ -6,9 +6,8 @@ description: |
 realises: [accountability]
 conformance: CORE
 requirements:
-  # RPT-1 (working label; the number is issued on acceptance)
-  - id:
-    status: DRAFT
+  - id: '58'
+    status: ACCEPTED
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
@@ -17,27 +16,24 @@ requirements:
       The figures count current Versions, earlier Versions and deleted Files that are still restorable.
     api_operation_id:
     test:
-  # RPT-2 (working label; the number is issued on acceptance)
-  - id:
-    status: DRAFT
+  - id: '59'
+    status: ACCEPTED
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
     statement: "The DMS reports the number of items created, changed and deleted per day for a requested period."
     api_operation_id:
     test:
-  # RPT-4 (working label; the number is issued on acceptance)
-  - id:
-    status: DRAFT
+  - id: '60'
+    status: ACCEPTED
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
     statement: "The DMS summarises refused access attempts per period, by user and by item, for a caller holding an audit permission."
     api_operation_id:
     test:
-  # RPT-5 (working label; the number is issued on acceptance)
-  - id:
-    status: DRAFT
+  - id: '61'
+    status: ACCEPTED
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: REPLACEABLE
@@ -46,8 +42,8 @@ requirements:
     test:
 ---
 
-# Introduction
+## Introduction
 
-Usage Reporting gives administrators figures on how the document stock develops and where access was refused. Two related lists are covered elsewhere: all Files about one person (MET-19) and the records due for review (RET-6).
+Usage Reporting gives administrators figures on how the document stock develops and where access was refused. Two related lists are covered elsewhere: all Files about one person (req-36) and the records due for review (req-112).
 
 Technical monitoring of the running service, such as response times and availability, is inherited from the cross-functional requirements and is not restated.

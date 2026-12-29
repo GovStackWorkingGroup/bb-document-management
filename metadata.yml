@@ -9,22 +9,25 @@ abstract: |
   Management extension adds records processes, classification, retention, disposition and archival
   transfer.
 url: https://specs.govstack.global/document-management/
-repository: https://github.com/GovStackWorkingGroup/bb-file-management
+repository: https://github.com/GovStackWorkingGroup/bb-document-management
 urn: govstack:spec:bb:dms
 owner_group: govstack:wg:dms
 versions:
+  - version: 1.0-rc
+    url_suffix: /document-management/1.0-rc
+    release_date: 2027-01-05
+    latest: true
+    short_description: Release candidate for public review, with a File Management core and the extensions Working Document Collaboration and Records Management, at specification maturity 1.
   - version: 0.7-draft
     url_suffix: /document-management/0.7-draft
     release_date:
-    latest: true
     short_description: Test draft in the module layout of the Specification Framework (core and extensions under modules/), at specification maturity 1.
   - version: 0.5-draft
     url_suffix: /document-management/0.5-draft
     release_date:
-    latest: false
     short_description: Test draft organised by capabilities, functionalities and three conformance modules (one core, two extensions).
 
-# Specification maturity (Specification Framework, chapters/specification_maturity.md, branch feat/maturity):
+# Specification maturity (Specification Framework, chapter Specification Maturity):
 # 1 = functional scope. No API contract yet.
 maturity: 1 # 0,1,2,3
 

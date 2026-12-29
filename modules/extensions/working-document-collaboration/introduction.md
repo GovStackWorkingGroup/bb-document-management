@@ -1,6 +1,6 @@
 ---
 id: working-document-collaboration
-status: DRAFT
+status: ACCEPTED
 title: Working Document Collaboration
 description: A software solution that claims it lets officials and partners edit Working Documents at the same time in a browser and on synchronised devices, with guests and partner organisations, and see who changed what.
 requires: []
@@ -51,7 +51,7 @@ flowchart LR
   Official -- "co-edits, synchronises" --> Edit
   Official -- "views history" --> Hist
   Guest -- "edits through a link" --> Edit
-  Partner -- "federated sharing (OCM)" --> Edit
+  Partner -- "federated sharing" --> Edit
 ```
 
 *Figure: functionality map of the Working Document Collaboration extension, with the core functionalities it builds on.*
@@ -64,7 +64,7 @@ Testing this extension assumes the software solution meets the File Management c
 |---|---|---|---|
 | Collaborating official | Person | Edits Working Documents in the browser and through synchronisation clients, receives change notifications, views the activity history | Collaborative Editing, Collaboration History |
 | Guest editor | Person | Edits a shared Working Document through a link or guest access without an account | Collaborative Editing |
-| Partner organisation's system | System | Exchanges a federated share through Open Cloud Mesh | Collaborative Editing |
+| Partner organisation's system | System | Exchanges a federated share, for example through Open Cloud Mesh | Collaborative Editing |
 
 ## Interfaces
 
@@ -73,5 +73,5 @@ The interfaces of the File Management core are described in the core's introduct
 | Interface | Counterpart | Direction | Functionalities | Type | Contract defined in |
 |---|---|---|---|---|---|
 | Web interface and synchronisation clients | Collaborating official, guest editor | Both | Collaborative Editing, Collaboration History | User interface | This specification |
-| Federated sharing | Partner organisation's system | Both | Collaborative Editing (WRK-11) | Protocol | Open Cloud Mesh (OCM) |
+| Federated sharing | Partner organisation's system | Both | Collaborative Editing (req-72) | Protocol | Not fixed by this specification; for example Open Cloud Mesh (OCM) |
 | Document Management API | Service application | Inbound | Collaborative Editing, Collaboration History | Service API | This specification, `resources/api.yml` (from specification maturity 2) |

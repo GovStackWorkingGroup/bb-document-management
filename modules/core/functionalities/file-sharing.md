@@ -6,40 +6,36 @@ description: |
 realises: [exchange, protection]
 conformance: CORE
 requirements:
-  # ACC-8 (working label; the number is issued on acceptance)
-  - id:
-    status: DRAFT
+  - id: '47'
+    status: ACCEPTED
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
     statement: "The DMS creates a link that gives read access to one File or Container until an expiry date, when one is set."
     documentation: |
-      Safeguards: a password on the link (ACC-9) and revocation (ACC-11).
+      Safeguards: a password on the link (req-48) and revocation (req-50).
     api_operation_id:
     test:
-  # ACC-9 (working label; the number is issued on acceptance)
-  - id:
-    status: DRAFT
+  - id: '48'
+    status: ACCEPTED
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
     statement: "The DMS requires the password set on a share link before it grants access through that link."
     api_operation_id:
     test:
-  # ACC-10 (working label; the number is issued on acceptance)
-  - id:
-    status: DRAFT
+  - id: '49'
+    status: ACCEPTED
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
     statement: "The DMS creates an upload-only link with an expiry date through which a recipient adds Files to a Container without seeing its contents."
     documentation: |
-      Safeguard: revocation (ACC-11).
+      Safeguard: revocation (req-50).
     api_operation_id:
     test:
-  # ACC-11 (working label; the number is issued on acceptance)
-  - id:
-    status: DRAFT
+  - id: '50'
+    status: ACCEPTED
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: IMMUTABLE
@@ -48,9 +44,8 @@ requirements:
       Condition: applies when the software solution offers any Share.
     api_operation_id:
     test:
-  # ACC-16 (working label; the number is issued on acceptance)
-  - id:
-    status: DRAFT
+  - id: '51'
+    status: ACCEPTED
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
@@ -61,10 +56,10 @@ requirements:
     test:
 ---
 
-# Introduction
+## Introduction
 
-File Sharing covers the ways an item leaves its Container's normal permissions without a grant to a named user: links that hand out a document (ACC-8, ACC-9) or collect documents (ACC-10), and redacted copies (ACC-16). A Share can be revoked (ACC-11); like every requirement of this functionality, revocation is RECOMMENDED.
+File Sharing covers the ways an item leaves its Container's normal permissions without a grant to a named user: links that hand out a document (req-47, req-48) or collect documents (req-49), and redacted copies (req-51). A Share can be revoked (req-50); like every requirement of this functionality, revocation is RECOMMENDED.
 
 The links serve citizen-facing cases: a permit handed out for download, or evidence collected from an applicant without a portal account. Where the service application authenticates the citizen and streams the File itself, neither is needed.
 
-Sharing with named users and groups is a grant under *Access Control* (ACC-1). Co-editing with external partners and federated sharing between organisations are in the Working Document Collaboration extension.
+Sharing with named users and groups is a grant under *Access Control* (req-38). Co-editing with external partners and federated sharing between organisations are in the Working Document Collaboration extension.

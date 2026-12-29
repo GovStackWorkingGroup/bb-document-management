@@ -1,4 +1,55 @@
+---
+title: Changelog
+---
+
 # Changelog
+
+## 1.0-rc, release candidate for public review
+
+### Changed
+
+- **Requirement numbers.** Each of the 134 requirements has a number in its `id` field in place of its working label, in one sequence in the order of `toc.yml`. The numbers become permanent with version 1.0. Text and diagrams cite them as `req-1`. The table below maps the labels. Entries of earlier drafts further down keep the labels.
+- **Status.** All requirements and both extensions moved from `DRAFT` to `ACCEPTED`. They become `PUBLISHED` with version 1.0.
+- Wording of statements, without a change of intent: req-63 says "two or more users" instead of "several users".
+- req-62 and req-65: the software provider declares the office formats the software solution supports, because "common office formats" alone cannot be assessed.
+- The standard a requirement depends on is named in its `contract` field instead of a note in its documentation: req-32 (ISO 15836-1), req-56 (IETF RFC 4918), req-86 (ISO 19005), req-87 (ETSI EN 319 162-1), req-120 (E-ARK SIP) and req-134 (Information Mediator Building Block).
+- Notes on open questions and on earlier drafts are gone from the requirements. req-9 states the rule as drafted: Files under a retention schedule or a legal hold are not purged on an erasure request. req-133 states that the exchanging organisations agree on the envelope.
+- Purpose and core introduction: they no longer say that software solutions can be exchanged through a common interface. That needs the API contract of specification maturity 2.
+- Scope: added the boundary of the Building Block, how it is assessed, and where change requests go. *Not covered* names the partner organisation's system in federated sharing and the envelope for document exchange.
+- Federated sharing names Open Cloud Mesh as an example everywhere, as req-72 does.
+- Terminology follows the rules of GovStack Terminologies: definitions are single phrases, and explanations are notes. Added *document management system* (DMS). *user* and *data subject* cite the GovStack Common Terminology they narrow.
+- References: editions and addresses added; Open Cloud Mesh points to the current IETF working group draft; added the standard for SHA-256.
+- `metadata.yml`: version 1.0-rc, and the repository under its current name.
+- Headings in functionality files start at the second level, as in `bb-template`.
+
+### Added
+
+- `RELEASE_NOTES.md`, the names in `authors.yml`, and the files `bb-template` asks for: `.github/`, `ADR/` and `assets/`.
+- The central government archive as an actor relevant for testing Records Management.
+
+### Removed
+
+- `resources/reference-software.md` and `resources/open-questions.md`.
+- A sentence in Collaborative Editing on starting a Working Document from a record, whose requirement was removed in v0.7.
+
+### Working labels and requirement numbers
+
+| Functionality | Working label → number |
+|---|---|
+| File Storage | STO-1 → 1, STO-2 → 2, STO-3 → 3, STO-4 → 4, STO-5 → 5, STO-6 → 6, STO-7 → 7, STO-8 → 8, MET-17 → 9, STO-9 → 10, STO-10 → 11, STO-20 → 12, STO-22 → 13, STO-23 → 14, STO-11 → 15, STO-12 → 16, STO-13 → 17, STO-14 → 18, STO-16 → 19, STO-18 → 20, STO-24 → 21, STO-25 → 22 |
+| Metadata and Search | MET-1 → 23, MET-2 → 24, MET-3 → 25, MET-4 → 26, MET-5 → 27, MET-6 → 28, MET-7 → 29, MET-10 → 30, MET-11 → 31, MET-13 → 32, MET-14 → 33, MET-16 → 34, MET-18 → 35, MET-19 → 36, MET-20 → 37 |
+| Access Control | ACC-1 → 38, ACC-2 → 39, ACC-3 → 40, ACC-4 → 41, ACC-5 → 42, ACC-6 → 43, ACC-7 → 44, ACC-17 → 45, ACC-18 → 46 |
+| File Sharing | ACC-8 → 47, ACC-9 → 48, ACC-10 → 49, ACC-11 → 50, ACC-16 → 51 |
+| Integration and Events | INT-1 → 52, INT-2 → 53, INT-3 → 54, INT-4 → 55, INT-5 → 56, INT-7 → 57 |
+| Usage Reporting | RPT-1 → 58, RPT-2 → 59, RPT-4 → 60, RPT-5 → 61 |
+| Collaborative Editing | WRK-1 → 62, WRK-2 → 63, WRK-3 → 64, WRK-4 → 65, WRK-5 → 66, WRK-6 → 67, WRK-7 → 68, WRK-8 → 69, WRK-9 → 70, WRK-10 → 71, WRK-11 → 72 |
+| Collaboration History | WRK-14 → 73, WRK-15 → 74, WRK-16 → 75 |
+| Records Capture | REC-1 → 76, REC-2 → 77, REC-3 → 78, MET-15 → 79, REC-4 → 80, REC-5 → 81, REC-6 → 82, REC-7 → 83, REC-8 → 84, REC-9 → 85, REC-10 → 86, REC-11 → 87 |
+| Records Processes | PRC-1 → 88, PRC-2 → 89, PRC-3 → 90, PRC-4 → 91, PRC-5 → 92, PRC-6 → 93, PRC-7 → 94, PRC-8 → 95, PRC-9 → 96, PRC-10 → 97, PRC-11 → 98, STO-17 → 99, PRC-12 → 100, PRC-13 → 101, PRC-14 → 102, PRC-15 → 103, PRC-16 → 104, PRC-19 → 105, PRC-20 → 106 |
+| Classification and Retention | RET-1 → 107, RET-2 → 108, RET-3 → 109, RET-4 → 110, RET-5 → 111, RET-6 → 112, RET-7 → 113, RET-9 → 114, RET-10 → 115, RET-11 → 116, RET-15 → 117 |
+| Archival Preservation | RET-8 → 118, RET-12 → 119, RET-13 → 120, RET-14 → 121, RET-16 → 122, RET-17 → 123 |
+| Records Audit Trail | ACT-1 → 124, ACT-2 → 125, ACT-3 → 126, ACT-4 → 127, ACT-5 → 128, ACT-6 → 129, ACT-7 → 130, ACT-9 → 131, ACT-10 → 132 |
+| Inter-agency Document Exchange | XCH-1 → 133, XCH-2 → 134 |
 
 ## Draft v0.7, module layout of the Specification Framework
 

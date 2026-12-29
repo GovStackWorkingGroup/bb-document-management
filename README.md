@@ -1,6 +1,8 @@
-# Document Management Building Block — specification draft v0.7
+# Document Management Building Block: specification 1.0-rc
 
-This branch holds the draft of the GovStack Document Management Building Block (working name `govstack:spec:bb:dms`, formerly File Management System). The specification is at specification maturity 1 (functional scope): it has no API contract yet.
+This repository holds the GovStack Document Management Building Block specification (`govstack:spec:bb:dms`). Version 1.0-rc is a release candidate for public review. It is at specification maturity 1 (functional scope): it says what conformant software does, and has no API contract yet.
+
+Start with the [Purpose](introduction/purpose.md), the [Scope](introduction/scope.md) and the [Release Notes](RELEASE_NOTES.md). To comment, open an [issue](https://github.com/GovStackWorkingGroup/bb-document-management/issues) by 20 January 2027.
 
 ## What is where
 
@@ -8,13 +10,17 @@ This branch holds the draft of the GovStack Document Management Building Block (
 .
 ├── README.md
 ├── CHANGELOG.md
-├── metadata.yml                  # name, URN, maturity, capabilities
-├── authors.yml
+├── RELEASE_NOTES.md              # what the release candidate contains, and how to comment
+├── metadata.yml                  # name, URN, versions, maturity, capabilities
+├── authors.yml                   # authors, editors and contributors of version 1.0
 ├── toc.yml
+├── .github                       # code owners, issue template, compile workflow
+├── ADR                           # decision records of the Working Group
+├── assets
 ├── introduction
-│   ├── purpose.md                # Value, capabilities, place in larger systems
-│   ├── scope.md                  # Subject, conformance, relationships, covered, not covered
-│   ├── technical_overview.md     # Market assessment, core and extensions, conformance claims, capabilities
+│   ├── purpose.md                # value, capabilities, place in larger systems
+│   ├── scope.md                  # subject, boundary, conformance, covered, not covered
+│   ├── technical_overview.md     # market assessment, core and extensions, conformance claims, capabilities
 │   ├── terminology.yml
 │   └── references.md
 ├── modules
@@ -42,15 +48,17 @@ This branch holds the draft of the GovStack Document Management Building Block (
 │               ├── archival-preservation.md
 │               ├── records-audit-trail.md
 │               └── document-exchange.md
-└── resources
-    ├── reference-software.md
-    └── open-questions.md
+└── resources                                 # empty until specification maturity 2
 ```
 
 ## Conventions
 
-- **Requirement numbers.** All requirements are `DRAFT` with an empty `id`. The working label (STO-1, MET-1, …) is kept as a YAML comment above each requirement.
-- **Classifiers.** Every requirement carries the classifiers that specification maturity 1 makes mandatory: `level`, `observability` and `mutability`, each written explicitly. An `AUDITABLE` requirement lists in its `documentation` the evidence a software provider produces. The `interaction` classifier is not used at maturity 1. The `mutability` values are a proposal for the Working Group's review.
-- **Functionality files.** The front matter holds `title`, `description`, `realises`, `conformance`, `extension` (in an extension only) and `requirements`. The body has an *Introduction* and, where useful, *Workflows*.
-- **No software product names in the introduction.** Reference software is listed in `resources/reference-software.md`.
+- **Requirement numbers.** Every requirement has a number in its `id` field, from 1 to 134, in one sequence for the whole specification. Inside the specification it is cited as `req-1`, from outside as `govstack:spec:bb:dms#req-1`. A new requirement takes the next free number. From version 1.0 on, a number is never changed or reused.
+- **Status.** All requirements and both extensions are `ACCEPTED`. They become `PUBLISHED` with version 1.0.
+- **Classifiers.** Every requirement carries `level`, `observability` and `mutability`, each written explicitly. An `AUDITABLE` requirement lists in its `documentation` the evidence a software provider produces. The optional `interaction` field is not used.
+- **Functionality files.** The front matter holds `title`, `description`, `realises`, `conformance`, `extension` (in an extension only) and `requirements`. The body has an *Introduction* and, where they help the reader, *Workflows*.
+- **Cross-functional requirements** are cited by the identifiers they carry in the GovStack Architecture, for example `govstack-cfr-data#req-7`.
+- **No software product names** anywhere in the specification.
 - **Not yet written.** The Service API contract (`resources/api.yml`), with the `api_operation_id` fields, belongs to specification maturity 2; test scenarios and the `test` fields to maturity 3.
+
+The specification follows the [Specification Framework](https://github.com/GovStackWorkingGroup/specification-framework) and the [Building Block template](https://github.com/GovStackWorkingGroup/bb-template).

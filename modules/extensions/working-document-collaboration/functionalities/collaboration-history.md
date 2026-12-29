@@ -6,30 +6,27 @@ realises: [accountability, co-authoring]
 conformance: EXTENSION
 extension: working-document-collaboration
 requirements:
-  # WRK-14 (working label; the number is issued on acceptance)
-  - id:
-    status: DRAFT
+  - id: '73'
+    status: ACCEPTED
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
     statement: "The DMS records the creation, each new Version, and each rename, move, share and delete of a Working Document with actor and UTC timestamp."
     documentation: |
       A new Version is a saved change of content, such as a save, an upload of new content or the
-      end of a co-editing session (WRK-3). Individual keystrokes are not recorded.
+      end of a co-editing session (req-64). Individual keystrokes are not recorded.
     api_operation_id:
     test:
-  # WRK-15 (working label; the number is issued on acceptance)
-  - id:
-    status: DRAFT
+  - id: '74'
+    status: ACCEPTED
     level: REQUIRED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
     statement: "The DMS shows the activity history of a Working Document to its collaborators."
     api_operation_id:
     test:
-  # WRK-16 (working label; the number is issued on acceptance)
-  - id:
-    status: DRAFT
+  - id: '75'
+    status: ACCEPTED
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: EXTENSIBLE
@@ -38,7 +35,7 @@ requirements:
     test:
 ---
 
-# Introduction
+## Introduction
 
 Collaboration History is a lighter form of the activity trail that Records Management requires. It records no read events and needs no protection against alteration, but it lets collaborators answer the everyday question of who changed what.
 

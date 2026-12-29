@@ -7,31 +7,30 @@ realises: [exchange]
 conformance: EXTENSION
 extension: records-management
 requirements:
-  # XCH-1 (working label; the number is issued on acceptance)
-  - id:
-    status: DRAFT
+  - id: '133'
+    status: ACCEPTED
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: REPLACEABLE
     contract: "govstack:spec:bb:information-mediator"
     statement: "The DMS sends a Records Document with its metadata to another organisation's DMS in an agreed exchange envelope through the Information Mediator BB."
     documentation: |
-      Which envelope specification to refer to is an open question.
+      Constraint: this specification does not prescribe an envelope. The exchanging organisations agree on one.
     api_operation_id:
     test:
-  # XCH-2 (working label; the number is issued on acceptance)
-  - id:
-    status: DRAFT
+  - id: '134'
+    status: ACCEPTED
     level: RECOMMENDED
     observability: OBSERVABLE
     mutability: REPLACEABLE
+    contract: "govstack:spec:bb:information-mediator"
     statement: "The DMS receives Records Documents in the agreed exchange envelope and registers each with its sender and receiver."
     api_operation_id:
     test:
 ---
 
-# Introduction
+## Introduction
 
 When one administration processes a document and returns it to another, both keep it as a record. Inter-agency Document Exchange lets the DMS of each send and receive records in an agreed envelope, carried over the Information Mediator Building Block. The envelope names at least the sending and receiving organisation or person.
 
-Both requirements are RECOMMENDED until the Working Group agrees on an envelope specification.
+Both requirements are RECOMMENDED, because no common envelope is specified yet. Administrations that exchange records agree on one.

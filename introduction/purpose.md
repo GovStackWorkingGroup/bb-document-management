@@ -45,6 +45,8 @@ flowchart LR
 
 A common specification matters here for three reasons. The first is **replaceability**: dozens of service applications store their documents in one document management system, and without an agreed interface a government that changes supplier must rewrite all of them, so in practice it never changes supplier. The second is **interoperability**: administrations hand documents to each other, and process engines start and steer work on documents; each of these integrations is built once when every conformant software solution behaves alike at its interfaces. The third is **assurance**: a procurement can require the File Management core and name the extensions it needs, and a buyer can compare software products against the same statement of what they must do.
 
+This version delivers the third in full and lays the ground for the other two. It specifies what conformant software does, at specification maturity 1. The common API contract, which lets a government exchange one software product for another without changing the services that use it, follows at specification maturity 2.
+
 ## Place in larger systems
 
 The Document Management Building Block operates within the GovStack Architecture, and every conformant software solution meets the GovStack cross-functional requirements.

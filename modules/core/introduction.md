@@ -9,7 +9,7 @@ description: Storing documents and files under stable identifiers with their ver
 
 Choose a software solution that meets the File Management core when government services need one reliable place for the documents they receive and produce. Citizens' supporting documents and the files officials produce are kept under identifiers that never change, with their earlier versions and the context a service needs to find them again, and are reachable only by those entitled to them. Where the software solution offers it, documents are shared through links and other systems learn when they change.
 
-Because every service integrates with the same interface, a government can replace the software product, and can export every document with its versions and metadata in a documented package.
+A government is not locked in: it can export every document with its versions and metadata in a documented package, and take them to another software product. This version of the specification sets what the software does, not yet a common API. Service applications therefore still integrate with the API of the software product they use.
 
 Every conformant software solution meets the File Management core. The Working Document Collaboration and Records Management extensions add to it without repeating it.
 
@@ -78,8 +78,8 @@ flowchart LR
 
 | Interface | Counterpart | Direction | Functionalities | Type | Contract defined in |
 |---|---|---|---|---|---|
-| Document Management API | Service application, administrator | Inbound | All File Management functionalities | Service API | This specification, `resources/api.yml` (from specification maturity 2) |
-| WebDAV access | Clients and service applications | Inbound | Integration and Events (INT-5) | Service API | IETF RFC 4918 |
-| Share page | Link recipient | Inbound | File Sharing (ACC-9) | User interface | This specification |
+| Document Management API | Service application, also on behalf of officials; administrator | Inbound | All File Management functionalities | Service API | This specification, `resources/api.yml` (from specification maturity 2) |
+| WebDAV access | Clients and service applications | Inbound | Integration and Events (req-56) | Service API | IETF RFC 4918 |
+| Share page | Link recipient | Inbound | File Sharing (req-48) | User interface | This specification |
 | File events | Event subscriber | Outbound | Integration and Events | Event | This specification |
-| Exports and reports | Administrator, other systems | Outbound | File Storage (STO-10), Usage Reporting (RPT-5) | File | This specification |
+| Exports and reports | Administrator, other systems | Outbound | File Storage (req-11), Usage Reporting (req-61) | File | This specification |

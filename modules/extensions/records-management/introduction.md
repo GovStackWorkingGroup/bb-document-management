@@ -1,6 +1,6 @@
 ---
 id: records-management
-status: DRAFT
+status: ACCEPTED
 title: Records Management
 description: A software solution that claims it manages Records Documents from declaration through predefined processes, finalization, classification and retention to disposition or archival transfer, with a complete audit trail.
 requires: []
@@ -80,6 +80,7 @@ Testing this extension assumes the software solution meets the File Management c
 | Records manager | Person or system | Declares records, configures document types, classification schemes and retention schedules, places legal holds, approves disposition | Records Capture, Classification and Retention, Archival Preservation |
 | Process engine or automated agent | System | Drives process steps through the Service API on a person's behalf | Records Processes, Records Audit Trail |
 | Other administration's document management system | System | Sends and receives records in the exchange envelope through the Information Mediator | Inter-agency Document Exchange |
+| Central government archive | System | Receives transfer packages and checks that they are complete and readable | Archival Preservation |
 
 ## Interfaces
 
@@ -88,9 +89,9 @@ The interfaces of the File Management core are described in the core's introduct
 | Interface | Counterpart | Direction | Functionalities | Type | Contract defined in |
 |---|---|---|---|---|---|
 | Document Management API | Service application, records manager, process engine, automated agent | Inbound | All Records Management functionalities | Service API | This specification, `resources/api.yml` (from specification maturity 2) |
-| Web interface | Step assignee | Both | Records Processes (PRC-7, PRC-12) | User interface | This specification |
-| Records events | Event subscriber | Outbound | Records Processes (PRC-15) | Event | This specification |
-| Exports | Administrator, security monitoring | Outbound | Records Audit Trail (ACT-4) | File | This specification |
-| Records renditions and signature containers | Archive, e-Signature BB | Both | Records Capture (REC-10, REC-11) | File | ISO 19005 (PDF/A); ETSI EN 319 162-1 (ASiC) |
-| Archival transfer packages | Central government archive | Outbound | Archival Preservation (RET-8, RET-13, RET-14) | File | E-ARK SIP specification |
+| Web interface | Step assignee | Both | Records Processes (req-94, req-100) | User interface | This specification |
+| Records events | Event subscriber | Outbound | Records Processes (req-103) | Event | This specification |
+| Exports | Administrator, security monitoring | Outbound | Records Audit Trail (req-127) | File | This specification |
+| Records renditions and signature containers | Archive, e-Signature BB | Both | Records Capture (req-86, req-87) | File | ISO 19005 (PDF/A); ETSI EN 319 162-1 (ASiC) |
+| Archival transfer packages | Central government archive | Outbound | Archival Preservation (req-118, req-120, req-121) | File | E-ARK SIP specification |
 | Document exchange envelope | Other administration's document management system, through the Information Mediator | Outbound send, inbound receipt | Inter-agency Document Exchange | Consumed API | `govstack:spec:bb:information-mediator`; envelope specification to be agreed |

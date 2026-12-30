@@ -3,7 +3,7 @@
 authors:
   # Authors, in alphabetical order of last names
   - name: Holger Angenent
-    roles: [Author, Contributor]
+    roles: [Author]
     urn:
     url:
   - name: Tobias Bahner
@@ -11,11 +11,11 @@ authors:
     urn:
     url:
   - name: Hannes Linno
-    roles: [Author, Contributor]
+    roles: [Author]
     urn:
     url:
   - name: Nico Lück
-    roles: [Author, Editor, Contributor]
+    roles: [Author, Editor]
     urn:
     url:
   - name: Tumelo Joy Modisane
@@ -23,12 +23,12 @@ authors:
     urn:
     url:
   - name: Marcel Wunderlich
-    roles: [Author, Contributor]
+    roles: [Author]
     urn:
     url:
   # Editors who are not authors
   - name: Friederike Zelke
-    roles: [Editor, Contributor]
+    roles: [Editor]
     urn:
     url:
   # Further contributors, in alphabetical order of last names
@@ -57,7 +57,7 @@ authors:
     urn:
     url:
   - name: Giuseppe Lo Presti
-    roles: [Contributor]
+    roles: [Author]
     urn:
     url:
   - name: Martin Mai

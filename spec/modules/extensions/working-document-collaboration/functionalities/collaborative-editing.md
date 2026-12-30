@@ -38,54 +38,74 @@ sequenceDiagram
 
 This functionality has 11 requirements: 5 REQUIRED and 6 RECOMMENDED.
 
-##### The DMS creates a new, empty Working Document in common office formats. <a href="#req-62" id="req-62"></a>
+##### req-62: The DMS creates a new, empty Working Document in common office formats. <a href="#req-62" id="req-62"></a>
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-62 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
 The software provider declares the formats the software solution supports.
 
-##### The DMS lets two or more users edit the same Working Document at the same time in a web browser, through a built-in or connected editor. <a href="#req-63" id="req-63"></a>
+***
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-63 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-63: The DMS lets two or more users edit the same Working Document at the same time in a web browser, through a built-in or connected editor. <a href="#req-63" id="req-63"></a>
+
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
 A connected editor MAY be attached through the Web Application Open Platform Interface (WOPI).
 
-##### The DMS saves the result of a co-editing session as a new Version. <a href="#req-64" id="req-64"></a>
+***
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-64 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-64: The DMS saves the result of a co-editing session as a new Version. <a href="#req-64" id="req-64"></a>
 
-##### The DMS displays a preview of PDF, image and common office formats without downloading the File. <a href="#req-65" id="req-65"></a>
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-65 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+***
+
+##### req-65: The DMS displays a preview of PDF, image and common office formats without downloading the File. <a href="#req-65" id="req-65"></a>
+
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
 The software provider declares the formats the software solution supports.
 
-##### The DMS synchronises Containers with desktop and mobile clients and applies the same permissions there as on the web. <a href="#req-66" id="req-66"></a>
+***
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-66 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-66: The DMS synchronises Containers with desktop and mobile clients and applies the same permissions there as on the web. <a href="#req-66" id="req-66"></a>
 
-##### The DMS lets a person without an account in the organisation edit a shared Working Document through a link or guest access. <a href="#req-67" id="req-67"></a>
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-67 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+***
 
-##### The DMS creates a Working Document from a stored template. <a href="#req-68" id="req-68"></a>
+##### req-67: The DMS lets a person without an account in the organisation edit a shared Working Document through a link or guest access. <a href="#req-67" id="req-67"></a>
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-68 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-##### The DMS locks a File for exclusive editing by one user and releases the lock on request or after a configured time-out. <a href="#req-69" id="req-69"></a>
+***
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-69 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-68: The DMS creates a Working Document from a stored template. <a href="#req-68" id="req-68"></a>
 
-##### The DMS attaches comments to a Working Document and returns them with author and UTC timestamp. <a href="#req-70" id="req-70"></a>
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-70 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+***
 
-##### The DMS notifies the collaborators on a Working Document when it is changed or commented on. <a href="#req-71" id="req-71"></a>
+##### req-69: The DMS locks a File for exclusive editing by one user and releases the lock on request or after a configured time-out. <a href="#req-69" id="req-69"></a>
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-71 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-##### The DMS shares a Container with a user at another organisation, who signs in with the account of their own organisation, without an account created in this DMS. <a href="#req-72" id="req-72"></a>
+***
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-72 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-70: The DMS attaches comments to a Working Document and returns them with author and UTC timestamp. <a href="#req-70" id="req-70"></a>
+
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+
+***
+
+##### req-71: The DMS notifies the collaborators on a Working Document when it is changed or commented on. <a href="#req-71" id="req-71"></a>
+
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+
+***
+
+##### req-72: The DMS shares a Container with a user at another organisation, who signs in with the account of their own organisation, without an account created in this DMS. <a href="#req-72" id="req-72"></a>
+
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
 The protocol is not fixed. An example is Open Cloud Mesh (OCM).

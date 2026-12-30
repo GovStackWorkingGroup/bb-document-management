@@ -38,48 +38,68 @@ sequenceDiagram
 
 This functionality has 11 requirements: 7 REQUIRED and 4 RECOMMENDED.
 
-##### The DMS assigns each Records Document, in process or finalized, to one class of a hierarchical classification scheme. <a href="#req-107" id="req-107"></a>
+##### req-107: The DMS assigns each Records Document, in process or finalized, to one class of a hierarchical classification scheme. <a href="#req-107" id="req-107"></a>
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-107 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
 The scheme follows local legal requirements and may have several levels, for example function, activity, record series and file.
 
-##### The DMS applies the access rules defined on a class to every Records Document in that class. <a href="#req-108" id="req-108"></a>
+***
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-108 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-108: The DMS applies the access rules defined on a class to every Records Document in that class. <a href="#req-108" id="req-108"></a>
 
-##### The DMS applies to each Records Document the retention period, trigger event and disposition action of its class. <a href="#req-109" id="req-109"></a>
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-109 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+***
 
-##### The DMS groups Records Documents into a records aggregation and rejects additions to the aggregation once it is closed. <a href="#req-110" id="req-110"></a>
+##### req-109: The DMS applies to each Records Document the retention period, trigger event and disposition action of its class. <a href="#req-109" id="req-109"></a>
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-110 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-##### The DMS rejects the deletion of a finalized Records Document other than through an approved disposition. <a href="#req-111" id="req-111"></a>
+***
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-111 · Observability: OBSERVABLE · Mutability: IMMUTABLE · Status: ACCEPTED
+##### req-110: The DMS groups Records Documents into a records aggregation and rejects additions to the aggregation once it is closed. <a href="#req-110" id="req-110"></a>
 
-##### The DMS lists the Records Documents whose retention period has ended, for review. <a href="#req-112" id="req-112"></a>
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-112 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+***
 
-##### The DMS performs a disposition action only after an authorised user approves it. <a href="#req-113" id="req-113"></a>
+##### req-111: The DMS rejects the deletion of a finalized Records Document other than through an approved disposition. <a href="#req-111" id="req-111"></a>
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-113 · Observability: OBSERVABLE · Mutability: IMMUTABLE · Status: ACCEPTED
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: IMMUTABLE · Status: ACCEPTED
 
-##### The DMS starts a retention period when it receives the trigger event through its API, such as the closure of a case. <a href="#req-114" id="req-114"></a>
+***
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-114 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-112: The DMS lists the Records Documents whose retention period has ended, for review. <a href="#req-112" id="req-112"></a>
 
-##### The DMS places and lifts a legal hold on Records Documents and suspends their disposition while the hold applies. <a href="#req-115" id="req-115"></a>
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-115 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+***
 
-##### The DMS keeps a disposition record with identifier, class, title, action, approver and date after destroying a Records Document. <a href="#req-116" id="req-116"></a>
+##### req-113: The DMS performs a disposition action only after an authorised user approves it. <a href="#req-113" id="req-113"></a>
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-116 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: IMMUTABLE · Status: ACCEPTED
 
-##### The DMS destroys a Records Document only after two different authorised users approve the destruction. <a href="#req-117" id="req-117"></a>
+***
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-117 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-114: The DMS starts a retention period when it receives the trigger event through its API, such as the closure of a case. <a href="#req-114" id="req-114"></a>
+
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+
+***
+
+##### req-115: The DMS places and lifts a legal hold on Records Documents and suspends their disposition while the hold applies. <a href="#req-115" id="req-115"></a>
+
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+
+***
+
+##### req-116: The DMS keeps a disposition record with identifier, class, title, action, approver and date after destroying a Records Document. <a href="#req-116" id="req-116"></a>
+
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+
+***
+
+##### req-117: The DMS destroys a Records Document only after two different authorised users approve the destruction. <a href="#req-117" id="req-117"></a>
+
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED

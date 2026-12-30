@@ -19,28 +19,38 @@ Between capture and transfer, the DMS keeps records readable and intact: periodi
 
 This functionality has 6 requirements: 1 REQUIRED and 5 RECOMMENDED.
 
-##### The DMS exports Records Documents with their metadata, process history and activity trail as a transfer package for an archive. <a href="#req-118" id="req-118"></a>
+##### req-118: The DMS exports Records Documents with their metadata, process history and activity trail as a transfer package for an archive. <a href="#req-118" id="req-118"></a>
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-118 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-##### The DMS moves finalized Records Documents that are no longer in active use to an organisational archive with restricted access. <a href="#req-119" id="req-119"></a>
+***
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-119 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-119: The DMS moves finalized Records Documents that are no longer in active use to an organisational archive with restricted access. <a href="#req-119" id="req-119"></a>
 
-##### The DMS produces transfer packages as E-ARK Submission Information Packages. <a href="#req-120" id="req-120"></a>
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-120 · Observability: OBSERVABLE · Mutability: REPLACEABLE · Status: ACCEPTED
+***
+
+##### req-120: The DMS produces transfer packages as E-ARK Submission Information Packages. <a href="#req-120" id="req-120"></a>
+
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: REPLACEABLE · Status: ACCEPTED
 
 Contract: E-ARK Submission Information Package (SIP) Specification
 
-##### The DMS leaves out the metadata fields marked as not for transfer when it produces a transfer package. <a href="#req-121" id="req-121"></a>
+***
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-121 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-121: The DMS leaves out the metadata fields marked as not for transfer when it produces a transfer package. <a href="#req-121" id="req-121"></a>
 
-##### The DMS verifies the checksums of finalized Versions at a configured interval and reports every mismatch. <a href="#req-122" id="req-122"></a>
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-122 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+***
 
-##### The DMS reports Records Documents stored in a format that an administrator has marked as at risk of obsolescence, with the target format configured for it. <a href="#req-123" id="req-123"></a>
+##### req-122: The DMS verifies the checksums of finalized Versions at a configured interval and reports every mismatch. <a href="#req-122" id="req-122"></a>
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-123 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+
+***
+
+##### req-123: The DMS reports Records Documents stored in a format that an administrator has marked as at risk of obsolescence, with the target format configured for it. <a href="#req-123" id="req-123"></a>
+
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED

@@ -37,39 +37,53 @@ sequenceDiagram
 
 This functionality has 22 requirements: 13 REQUIRED and 9 RECOMMENDED.
 
-##### The DMS stores a File submitted through its API and returns a unique identifier. <a href="#req-1" id="req-1"></a>
+##### req-1: The DMS stores a File submitted through its API and returns a unique identifier. <a href="#req-1" id="req-1"></a>
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-1 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-##### The DMS returns the content of a File, byte for byte as submitted, when given its identifier. <a href="#req-2" id="req-2"></a>
+***
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-2 · Observability: OBSERVABLE · Mutability: IMMUTABLE · Status: ACCEPTED
+##### req-2: The DMS returns the content of a File, byte for byte as submitted, when given its identifier. <a href="#req-2" id="req-2"></a>
 
-##### The DMS keeps the identifier of a File or Container unchanged when it is renamed, moved, given a new Version or restored after deletion. <a href="#req-3" id="req-3"></a>
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: IMMUTABLE · Status: ACCEPTED
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-3 · Observability: OBSERVABLE · Mutability: IMMUTABLE · Status: ACCEPTED
+***
 
-##### The DMS creates, renames, moves and deletes Containers through its API. <a href="#req-4" id="req-4"></a>
+##### req-3: The DMS keeps the identifier of a File or Container unchanged when it is renamed, moved, given a new Version or restored after deletion. <a href="#req-3" id="req-3"></a>
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-4 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: IMMUTABLE · Status: ACCEPTED
 
-##### The DMS stores replaced content as a new Version under the same identifier. <a href="#req-5" id="req-5"></a>
+***
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-5 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-4: The DMS creates, renames, moves and deletes Containers through its API. <a href="#req-4" id="req-4"></a>
 
-##### The DMS lists the Versions of a File and returns the content of any retained Version. <a href="#req-6" id="req-6"></a>
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-6 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+***
+
+##### req-5: The DMS stores replaced content as a new Version under the same identifier. <a href="#req-5" id="req-5"></a>
+
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+
+***
+
+##### req-6: The DMS lists the Versions of a File and returns the content of any retained Version. <a href="#req-6" id="req-6"></a>
+
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
 Constraint: a Version is removed only on request of a caller with delete permission or under a configured Version policy.
 
-##### The DMS rejects an upload that exceeds a configured maximum file size and states the limit in its error response. <a href="#req-7" id="req-7"></a>
+***
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-7 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-7: The DMS rejects an upload that exceeds a configured maximum file size and states the limit in its error response. <a href="#req-7" id="req-7"></a>
 
-##### The DMS keeps a deleted File or Container restorable for a configured period before purging it. <a href="#req-8" id="req-8"></a>
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-8 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+***
+
+##### req-8: The DMS keeps a deleted File or Container restorable for a configured period before purging it. <a href="#req-8" id="req-8"></a>
+
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
 Replaces the rule of govstack-cfr-data#req-7 on hard deletion for this Building Block: the purge after the recovery period is routine, for data minimisation, where the cross-functional requirement permits hard deletion only when a regulation or a data subject request demands it.
 
@@ -77,9 +91,11 @@ The deletion record of govstack-cfr-data#req-7, with actor, time and method, is 
 
 Recoverable deletion is REQUIRED here, because a citizen's lost submission is costly to recover.
 
-##### On an erasure request for a data subject from a caller holding the data subject permission, the DMS either purges the Files linked only to that data subject, with their Versions, extracted text and redacted copies, or pseudonymises them and blocks access to them, and returns, with the reason, the Files it neither purged nor pseudonymised. <a href="#req-9" id="req-9"></a>
+***
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-9 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-9: On an erasure request for a data subject from a caller holding the data subject permission, the DMS either purges the Files linked only to that data subject, with their Versions, extracted text and redacted copies, or pseudonymises them and blocks access to them, and returns, with the reason, the Files it neither purged nor pseudonymised. <a href="#req-9" id="req-9"></a>
+
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
 Right to erasure. The data subject permission is the one of [req-36](metadata-and-search.md#req-36); the link between a File and a data subject is the one of [req-31](metadata-and-search.md#req-31).
 
@@ -87,13 +103,17 @@ Pseudonymisation removes the data subject identifiers of [req-31](metadata-and-s
 
 Files linked to further data subjects, and Records Documents under a retention schedule or a legal hold, are not purged and are returned with the reason; pseudonymisation may still apply to them.
 
-##### The DMS assigns each Container to an organisational unit or group with one or more managers, and keeps the Container and its contents manageable when a user account is removed. <a href="#req-10" id="req-10"></a>
+***
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-10 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-10: The DMS assigns each Container to an organisational unit or group with one or more managers, and keeps the Container and its contents manageable when a user account is removed. <a href="#req-10" id="req-10"></a>
 
-##### The DMS exports a Container as a package that holds every File in its stored format with its identifier, Versions, metadata and folder structure, described by a documented JSON manifest. <a href="#req-11" id="req-11"></a>
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-11 · Observability: OBSERVABLE · Mutability: REPLACEABLE · Status: ACCEPTED
+***
+
+##### req-11: The DMS exports a Container as a package that holds every File in its stored format with its identifier, Versions, metadata and folder structure, described by a documented JSON manifest. <a href="#req-11" id="req-11"></a>
+
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: REPLACEABLE · Status: ACCEPTED
 
 Purpose: documents stay usable if the software product is switched off or replaced (exit-first strategy).
 
@@ -101,54 +121,76 @@ The package serves as the archive download of a whole Container and as the JSON 
 
 Extends govstack-cfr-data#req-8.
 
-##### The DMS lists the Containers and Files directly inside a Container. <a href="#req-12" id="req-12"></a>
+***
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-12 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-12: The DMS lists the Containers and Files directly inside a Container. <a href="#req-12" id="req-12"></a>
 
-##### The DMS deletes a File on request of a caller with delete permission. <a href="#req-13" id="req-13"></a>
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-13 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+***
 
-##### The DMS lists the deleted Files and Containers that are still restorable and restores one on request, with its identifier, Versions and metadata. <a href="#req-14" id="req-14"></a>
+##### req-13: The DMS deletes a File on request of a caller with delete permission. <a href="#req-13" id="req-13"></a>
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-14 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-##### The DMS restores a previous Version by storing its content as a new current Version. <a href="#req-15" id="req-15"></a>
+***
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-15 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-14: The DMS lists the deleted Files and Containers that are still restorable and restores one on request, with its identifier, Versions and metadata. <a href="#req-14" id="req-14"></a>
 
-##### The DMS rejects an upload whose media type, as detected from its content, is not on a configured allow-list. <a href="#req-16" id="req-16"></a>
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-16 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+***
 
-##### The DMS accepts resumable uploads, so that an interrupted upload continues from the last byte received. <a href="#req-17" id="req-17"></a>
+##### req-15: The DMS restores a previous Version by storing its content as a new current Version. <a href="#req-15" id="req-15"></a>
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-17 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+
+***
+
+##### req-16: The DMS rejects an upload whose media type, as detected from its content, is not on a configured allow-list. <a href="#req-16" id="req-16"></a>
+
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+
+***
+
+##### req-17: The DMS accepts resumable uploads, so that an interrupted upload continues from the last byte received. <a href="#req-17" id="req-17"></a>
+
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
 Constraint: the resumable upload protocol is defined with the Service API (`resources/api.yml`, from specification maturity 2). Until then, two conformant software solutions need not accept the same client.
 
-##### The DMS rejects an upload that would exceed the storage quota configured for its Container and states the quota in its error response. <a href="#req-18" id="req-18"></a>
+***
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-18 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-18: The DMS rejects an upload that would exceed the storage quota configured for its Container and states the quota in its error response. <a href="#req-18" id="req-18"></a>
+
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
 Constraint: a quota never causes a purge before the recovery period of [req-8](#req-8) ends.
 
-##### The DMS deletes Files automatically when the expiry period configured for their Container has passed since their creation, unless they are marked as protected. <a href="#req-19" id="req-19"></a>
+***
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-19 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-19: The DMS deletes Files automatically when the expiry period configured for their Container has passed since their creation, unless they are marked as protected. <a href="#req-19" id="req-19"></a>
+
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
 The deletion follows [req-8](#req-8). The protection mark is the one of [req-20](#req-20).
 
-##### The DMS rejects the deletion and the automatic deletion of a File or Container that a manager of its Container has marked as protected, until the mark is removed. <a href="#req-20" id="req-20"></a>
+***
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-20 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-20: The DMS rejects the deletion and the automatic deletion of a File or Container that a manager of its Container has marked as protected, until the mark is removed. <a href="#req-20" id="req-20"></a>
 
-##### The DMS passes each uploaded File to a configured malware scanner, withholds its content until the scan ends, and rejects or quarantines a File reported as infected. <a href="#req-21" id="req-21"></a>
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-21 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+***
 
-##### The DMS rejects a replacement of content that names an expected current Version other than the actual one. <a href="#req-22" id="req-22"></a>
+##### req-21: The DMS passes each uploaded File to a configured malware scanner, withholds its content until the scan ends, and rejects or quarantines a File reported as infected. <a href="#req-21" id="req-21"></a>
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-22 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+
+***
+
+##### req-22: The DMS rejects a replacement of content that names an expected current Version other than the actual one. <a href="#req-22" id="req-22"></a>
+
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
 Prevents a lost update when two callers replace the content of one File at the same time ([req-5](#req-5)).

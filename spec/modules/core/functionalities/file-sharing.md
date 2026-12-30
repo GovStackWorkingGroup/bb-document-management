@@ -19,30 +19,38 @@ Sharing with named users and groups is a grant under *Access Control* ([req-38](
 
 This functionality has 5 requirements: 0 REQUIRED and 5 RECOMMENDED.
 
-##### The DMS creates a link that gives read access to one File or Container until an expiry date, when one is set. <a href="#req-47" id="req-47"></a>
+##### req-47: The DMS creates a link that gives read access to one File or Container until an expiry date, when one is set. <a href="#req-47" id="req-47"></a>
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-47 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
 Safeguards: a password on the link ([req-48](#req-48)) and revocation ([req-50](#req-50)).
 
-##### The DMS requires the password set on a share link before it grants access through that link. <a href="#req-48" id="req-48"></a>
+***
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-48 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-48: The DMS requires the password set on a share link before it grants access through that link. <a href="#req-48" id="req-48"></a>
 
-##### The DMS creates an upload-only link with an expiry date through which a recipient adds Files to a Container without seeing its contents. <a href="#req-49" id="req-49"></a>
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-49 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+***
+
+##### req-49: The DMS creates an upload-only link with an expiry date through which a recipient adds Files to a Container without seeing its contents. <a href="#req-49" id="req-49"></a>
+
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
 Safeguard: revocation ([req-50](#req-50)).
 
-##### The DMS revokes a Share so that every later request through it is refused. <a href="#req-50" id="req-50"></a>
+***
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-50 · Observability: OBSERVABLE · Mutability: IMMUTABLE · Status: ACCEPTED
+##### req-50: The DMS revokes a Share so that every later request through it is refused. <a href="#req-50" id="req-50"></a>
+
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: IMMUTABLE · Status: ACCEPTED
 
 Condition: applies when the software solution offers any Share.
 
-##### The DMS produces a copy of a PDF File in which the areas a user selects are removed from the image, the text layer and the embedded metadata, links the copy to the original, and keeps the original unchanged. <a href="#req-51" id="req-51"></a>
+***
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-51 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-51: The DMS produces a copy of a PDF File in which the areas a user selects are removed from the image, the text layer and the embedded metadata, links the copy to the original, and keeps the original unchanged. <a href="#req-51" id="req-51"></a>
+
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
 Data minimisation by redaction.

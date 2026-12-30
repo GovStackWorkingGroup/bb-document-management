@@ -281,17 +281,17 @@ class Book:
         return self.markdown(out, page.src, page.out)
 
     def requirement(self, r: dict, page: Page) -> str:
-        """The statement and its level stand out; the number and the other classifiers are plain text.
+        """The number, the statement and the level stand out; the other classifiers are plain text.
 
-        The statement is a heading, so that readers can link to it as #req-1. It is a heading of
+        The number and the statement are a heading, so that readers can link to it as #req-1. It is a heading of
         the lowest level, which GitBook leaves out of the page outline.
         """
         anchor = f"req-{r['id']}"
         level = '<mark style="background-color:{};">**{}**</mark>'.format(LEVEL_COLOURS[r["level"]], r["level"])
         facts = [f"{field.capitalize()}: {r[field]}"
                  for field in ("observability", "mutability", "interaction", "status") if r.get(field)]
-        parts = [f"##### {one_line(r['statement'])} " + f'<a href="#{anchor}" id="{anchor}"></a>',
-                 " · ".join([level, anchor, *facts])]
+        parts = [f"##### {anchor}: {one_line(r['statement'])} " + f'<a href="#{anchor}" id="{anchor}"></a>',
+                 " · ".join([level, *facts])]
         if r.get("contract"):
             parts.append(f"Contract: {one_line(r['contract'])}")
         if r.get("documentation"):
@@ -313,7 +313,8 @@ class Book:
             count = f"{len(requirements)} requirement{'s' if len(requirements) != 1 else ''}"
             parts.append(f"## Requirements\n\nThis functionality has {count}: "
                          f"{required} REQUIRED and {len(requirements) - required} RECOMMENDED.")
-            parts += [self.requirement(r, page) for r in requirements]
+            # A divider between two requirements, not before the first or after the last.
+            parts.append("\n\n***\n\n".join(self.requirement(r, page) for r in requirements))
         return "\n\n".join(parts)
 
     def render_terminology(self, page: Page) -> str:

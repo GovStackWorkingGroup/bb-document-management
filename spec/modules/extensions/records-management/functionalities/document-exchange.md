@@ -17,16 +17,18 @@ Both requirements are RECOMMENDED, because no common envelope is specified yet. 
 
 This functionality has 2 requirements: 0 REQUIRED and 2 RECOMMENDED.
 
-##### The DMS sends a Records Document with its metadata to another organisation's DMS in an agreed exchange envelope through the Information Mediator BB. <a href="#req-133" id="req-133"></a>
+##### req-133: The DMS sends a Records Document with its metadata to another organisation's DMS in an agreed exchange envelope through the Information Mediator BB. <a href="#req-133" id="req-133"></a>
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-133 · Observability: OBSERVABLE · Mutability: REPLACEABLE · Status: ACCEPTED
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: REPLACEABLE · Status: ACCEPTED
 
 Contract: govstack:spec:bb:information-mediator
 
 Constraint: this specification does not prescribe an envelope. The exchanging organisations agree on one.
 
-##### The DMS receives Records Documents in the agreed exchange envelope and registers each with its sender and receiver. <a href="#req-134" id="req-134"></a>
+***
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-134 · Observability: OBSERVABLE · Mutability: REPLACEABLE · Status: ACCEPTED
+##### req-134: The DMS receives Records Documents in the agreed exchange envelope and registers each with its sender and receiver. <a href="#req-134" id="req-134"></a>
+
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: REPLACEABLE · Status: ACCEPTED
 
 Contract: govstack:spec:bb:information-mediator

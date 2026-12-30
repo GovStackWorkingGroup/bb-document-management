@@ -19,44 +19,60 @@ A grant to a named user or group is how a document is shared inside the organisa
 
 This functionality has 9 requirements: 4 REQUIRED and 5 RECOMMENDED.
 
-##### The DMS grants and revokes read, write, delete and share permissions on a File or Container for individual users, groups and service identities. <a href="#req-38" id="req-38"></a>
+##### req-38: The DMS grants and revokes read, write, delete and share permissions on a File or Container for individual users, groups and service identities. <a href="#req-38" id="req-38"></a>
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-38 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
 A software solution MAY let a grant carry an expiry date. A grant to a named user or group replaces the named share in a viewer or editor role.
 
-##### The DMS applies the permissions of a Container to the items inside it. <a href="#req-39" id="req-39"></a>
+***
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-39 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-39: The DMS applies the permissions of a Container to the items inside it. <a href="#req-39" id="req-39"></a>
 
-##### The DMS lists which user, group or service identity holds which permission on an item, to a caller with share permission. <a href="#req-40" id="req-40"></a>
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-40 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+***
 
-##### The DMS applies the same permissions to an item on every access channel the software solution offers. <a href="#req-41" id="req-41"></a>
+##### req-40: The DMS lists which user, group or service identity holds which permission on an item, to a caller with share permission. <a href="#req-40" id="req-40"></a>
 
-<mark style="background-color:orange;">**REQUIRED**</mark> · req-41 · Observability: OBSERVABLE · Mutability: IMMUTABLE · Status: ACCEPTED
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+
+***
+
+##### req-41: The DMS applies the same permissions to an item on every access channel the software solution offers. <a href="#req-41" id="req-41"></a>
+
+<mark style="background-color:orange;">**REQUIRED**</mark> · Observability: OBSERVABLE · Mutability: IMMUTABLE · Status: ACCEPTED
 
 Access channels include the API, search results, events, exports, share pages, the web interface, WebDAV and synchronisation clients.
 
-##### The DMS restricts the permissions on an item below those it inherits from its Container. <a href="#req-42" id="req-42"></a>
+***
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-42 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-42: The DMS restricts the permissions on an item below those it inherits from its Container. <a href="#req-42" id="req-42"></a>
 
-##### The DMS gives the same not-found response for an item the caller may not read as for an item that does not exist. <a href="#req-43" id="req-43"></a>
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-43 · Observability: OBSERVABLE · Mutability: IMMUTABLE · Status: ACCEPTED
+***
 
-##### The DMS grants permissions by organisational unit and by role. <a href="#req-44" id="req-44"></a>
+##### req-43: The DMS gives the same not-found response for an item the caller may not read as for an item that does not exist. <a href="#req-43" id="req-43"></a>
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-44 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: IMMUTABLE · Status: ACCEPTED
 
-##### The DMS applies the permissions of the new Container to a moved item and keeps the permissions granted on the item itself. <a href="#req-45" id="req-45"></a>
+***
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-45 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+##### req-44: The DMS grants permissions by organisational unit and by role. <a href="#req-44" id="req-44"></a>
 
-##### The DMS stores a sensitivity classification on each File and Container and returns it with their metadata. <a href="#req-46" id="req-46"></a>
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
-<mark style="background-color:blue;">**RECOMMENDED**</mark> · req-46 · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+***
+
+##### req-45: The DMS applies the permissions of the new Container to a moved item and keeps the permissions granted on the item itself. <a href="#req-45" id="req-45"></a>
+
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
+
+***
+
+##### req-46: The DMS stores a sensitivity classification on each File and Container and returns it with their metadata. <a href="#req-46" id="req-46"></a>
+
+<mark style="background-color:blue;">**RECOMMENDED**</mark> · Observability: OBSERVABLE · Mutability: EXTENSIBLE · Status: ACCEPTED
 
 Constraint: the levels follow govstack-cfr-data#req-13, which asks for at least public, internal and confidential.

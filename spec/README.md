@@ -68,8 +68,8 @@ The Document Management Building Block keeps the documents and files of governme
 
 ## Authors and contributors
 
-**Authors:** Holger Angenent, Tobias Bahner, Hannes Linno, Nico Lück, Tumelo Joy Modisane, Marcel Wunderlich
+**Authors:** Holger Angenent, Tobias Bahner, Hannes Linno, Nico Lück, Tumelo Joy Modisane, Marcel Wunderlich, Giuseppe Lo Presti
 
 **Editors:** Nico Lück, Friederike Zelke
 
-**Further contributors:** Amelie Adelberger, Dennis Bengs, Ali González-García, Hanaa Hammad, Eneli Järve, Neena Kaiser, Giuseppe Lo Presti, Martin Mai, Evelyn Meres Morales, Max Mohr, Felixie Rafalimanana, Jacqueline Romio, Kristo Vaher, Kert Valbet, Jure Zakotnik
+**Further contributors:** Amelie Adelberger, Dennis Bengs, Ali González-García, Hanaa Hammad, Eneli Järve, Neena Kaiser, Martin Mai, Evelyn Meres Morales, Max Mohr, Felixie Rafalimanana, Jacqueline Romio, Kristo Vaher, Kert Valbet, Jure Zakotnik

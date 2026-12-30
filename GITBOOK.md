@@ -9,7 +9,7 @@ GitBook shows only what is in `spec/`. That folder is generated from the sources
 | `toc.yml` | `SUMMARY.md`, the navigation. Each module is a group |
 | `metadata.yml`, `authors.yml`, *How to comment* in `RELEASE_NOTES.md` | `README.md`, the first page |
 | `introduction/*.md`, `modules/**/*.md` | The same folders, with `-` instead of `_` in file names |
-| `requirements` in the front matter of a functionality | A *Requirements* section. The statement and its level stand out, the number and the other classifiers are plain text. `#req-1` links to a requirement |
+| `requirements` in the front matter of a functionality | A *Requirements* section. The number, the statement and the level stand out, the other classifiers are plain text. A divider separates the requirements. `#req-1` links to a requirement |
 | Mentions such as `req-1` in the text | Links to the requirement |
 | `introduction/terminology.yml` | `introduction/terminology.md`, one heading per term |
 | `RELEASE_NOTES.md`, `CHANGELOG.md` | `versions/` |
